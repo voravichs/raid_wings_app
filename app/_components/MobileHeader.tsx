@@ -6,13 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 import { FiMenu, FiMail, FiX } from "react-icons/fi";
 import { FaBluesky } from "react-icons/fa6";
-
-const navItems = [
-  { label: "Lore", href: "/lore" },
-  { label: "Rulebook", href: "/rulebook" },
-  { label: "VTT", href: "/vtt" },
-  { label: "Download", href: "/download" },
-];
+import { navItems } from "@/util/CONSTANTS";
 
 type MobileHeaderProps = {
     isSuperWide: boolean;

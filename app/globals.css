@@ -7,6 +7,7 @@
   --color-sky-light: #78aef2;
   --color-sky: #3e8cec;
   --color-sky-dark: #2469bf;
+  --color-rulebook-heading: #2469bf;
   --color-accent: #e8e5d9;
   --container-site: 72rem;
 }
@@ -38,7 +39,7 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-lato), Arial, sans-serif;
+  --font-sans: var(--font-atkinson), Arial, sans-serif;
   --font-serif: var(--font-bitter), Georgia, serif;
 }
 

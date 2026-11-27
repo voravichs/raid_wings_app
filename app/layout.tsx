@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import { Lato, Bitter} from "next/font/google";
+import { Atkinson_Hyperlegible, Bitter } from "next/font/google";
 import "./globals.css";
 import ThemeModeButton from "@/components/ui/ThemeModeButton";
 import { ThemeProvider } from "next-themes";
 
-const lato = Lato({
+const atkinson = Atkinson_Hyperlegible({
   subsets: ["latin"],
   weight: ["400", "700"],
-  variable: "--font-lato",
+  variable: "--font-atkinson",
   display: "swap",
+  adjustFontFallback: false,
 });
 
 const bitter = Bitter({
@@ -27,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${lato.variable} ${bitter.variable} h-full antialiased`}
+      className={`${atkinson.variable} ${bitter.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body>

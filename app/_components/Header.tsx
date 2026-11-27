@@ -28,10 +28,10 @@ export default function Header() {
                 <div className="col-span-4 sm:col-span-4 ">
                     <div className="flex h-full justify-center sm:justify-end gap-8 sm:gap-16 sm:px-16">
                         <button className="col-span-1 flex">
-                            <FiMail className="cursor-pointer my-auto mx-auto size-8 sm:size-10 text-sky" />
+                            <FiMail className="cursor-pointer my-auto mx-auto size-8 sm:size-10 text-sky hover:text-sky-dark hover:scale-110 transition-all" />
                         </button>
                         <button className="col-span-1 flex cursor-pointer">
-                            <FaBluesky className="my-auto mx-auto size-8 sm:size-10 text-sky" />
+                            <FaBluesky className="my-auto mx-auto size-8 sm:size-10 text-sky hover:text-sky-dark hover:scale-110 transition-all" />
                         </button>
                     </div>
                 </div> 

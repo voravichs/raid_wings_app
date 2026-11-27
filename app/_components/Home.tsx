@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 const homeLinks = [
     { label: 'Lore', href: '/lore' },
-    { label: 'Rulebook', href: '/rulebook' },
+    { label: 'Rulebook', href: '/rulebook/overview' },
     { label: 'VTT', href: '/vtt' },
     { label: 'Downloads', href: '/download' },
 ];
@@ -28,7 +28,7 @@ export default function HomePage() {
                         >
                             <Link
                                 href={href}
-                                className="block h-full rounded-lg bg-linear-to-b from-sky-light to-sky px-5 py-5 text-xl font-bold text-white transition-[transform,filter] duration-200 hover:-translate-y-1 active:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-dark"
+                                className="block h-full rounded-lg bg-linear-to-b from-sky-light to-sky px-5 py-5 text-xl font-bold text-white transition-transform duration-200 ease-out hover:-translate-y-1 focus-visible:-translate-y-1 active:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-dark"
                             >
                                 {label}
                             </Link>
