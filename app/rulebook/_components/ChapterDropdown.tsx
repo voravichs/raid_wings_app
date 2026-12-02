@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useId, useState } from "react";
 import { FiChevronDown } from "react-icons/fi";
 
 type Subchapter = Readonly<{
@@ -16,20 +17,43 @@ type ChapterDropdownProps = Readonly<{
 }>;
 
 const parentLinkClassName =
-    "block min-w-0 flex-1 rounded-md px-3 py-2 text-ink/80 transition-colors duration-150 hover:bg-sky-dark/10 hover:text-sky-dark focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky";
+    "block min-w-0 flex-1 rounded-md px-3 py-2 transition-colors duration-150 hover:bg-sky-dark/10 hover:text-sky-dark focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky";
+
+function isActivePath(pathname: string, href: string) {
+    return pathname.replace(/\/+$/, "") === href.replace(/\/+$/, "");
+}
 
 export default function ChapterDropdown({
     label,
     href,
     subchapters,
 }: ChapterDropdownProps) {
+    const pathname = usePathname();
     const [isOpen, setIsOpen] = useState(false);
     const subchaptersId = useId();
+    const isParentActive = isActivePath(pathname, href);
+    const activeSubchapter = subchapters.find((subchapter) =>
+        isActivePath(pathname, subchapter.href),
+    );
+
+    useEffect(() => {
+        if (activeSubchapter) {
+            setIsOpen(true);
+        }
+    }, [activeSubchapter]);
 
     return (
         <>
             <div className="flex items-center gap-1">
-                <Link href={href} className={parentLinkClassName}>
+                <Link
+                    href={href}
+                    aria-current={isParentActive ? "page" : undefined}
+                    className={`${parentLinkClassName} ${
+                        isParentActive
+                            ? "bg-sky-dark/10 font-semibold text-sky-dark"
+                            : "text-ink/80"
+                    }`}
+                >
                     {label}
                 </Link>
                 <button
@@ -55,7 +79,12 @@ export default function ChapterDropdown({
                     <li key={subchapter.href}>
                         <Link
                             href={subchapter.href}
-                            className="block w-full rounded-md px-3 py-1.5 text-ink/70 transition-colors duration-150 hover:bg-sky-dark/10 hover:text-sky-dark focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky"
+                            aria-current={isActivePath(pathname, subchapter.href) ? "page" : undefined}
+                            className={`block w-full rounded-md px-3 py-1.5 transition-colors duration-150 hover:bg-sky-dark/10 hover:text-sky-dark focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky ${
+                                isActivePath(pathname, subchapter.href)
+                                    ? "bg-sky-dark/10 font-semibold text-sky-dark"
+                                    : "text-ink/70"
+                            }`}
                         >
                             {subchapter.label}
                         </Link>

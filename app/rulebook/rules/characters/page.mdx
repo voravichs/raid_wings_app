@@ -1,0 +1,135 @@
+import { LeftPictureCard } from "@/components/ui/PictureCard";
+import ContentCard from "@/components/ui/ContentCard";
+import D6RollResult from "@/components/dice/D6RollResult";
+
+Core Rules > **Characters**
+
+<div className="h-8" aria-hidden="true" />
+
+# Characters
+<sub> Take Flight, Raiders </sub>
+
+Character sheets in *Raid Wings* are lightweight with room to grow in complexity over a dungeon run. Through the roguelite structure and progression, characters are made to be expendable and squishy, but become very powerful if they manage to survive dungeon runs.
+
+<h2 id="character-creation">Character Creation</h2>
+
+There are 4 choices you make for character creation: **Wingkin**, **Motivation**, **Skills**, and **Job Class**.
+
+<h3 id="wingkin">Wingkin</h3>
+
+The Alates collective is made up of different **Wingkin**, genetically different species that share the gift of flight. The Alates are an egalitarian society that does not discriminate between wingkin, as for all intents and purposes they have the same capabilities as one another. This means there are no mechanical differences in picking Wingkin, just choose the one that you vibe with the most!
+
+Unsure? Just pick **Avia**, as they are most common, or **roll** a dice!
+
+<D6RollResult
+    outcomes={["Avia", "Avia", "Vyrn", "Lepidos", "Chiro", "Stygia"]}
+    prompt="Roll for Wingkin"
+    resultTemplate="{result}: {outcome}"
+/>
+
+<LeftPictureCard imageAlt="Wingkin Avia">
+    ### Avia
+    Avia are the most common type of Wingkin, but also the most diverse. Avia descended from all types of avian species, and retain the wide ranging difference in plumage and stature among those species. Despite those differences in lineage, most Avia Wingkin share the same capabilities for flight, eyesight, and speech. 
+</LeftPictureCard>
+
+<LeftPictureCard imageAlt="Wingkin Vern">
+    ### Vern
+    Proud, haughty, hot-headed. The Vern are said to have been birthed from the idea of mythical wyverns. By the grace of the Dream, even myths and stories are made real to the Alates. Vern are characterized by bright scales and wings attached to their arms.
+</LeftPictureCard>
+
+<LeftPictureCard imageAlt="Wingkin Lepidos">
+    ### Lepidos
+    In the old world below the clouds, there's said to have been a folk legend of a winged beast with glowing red eyes. The Dream, in its infinite wisdom, made them a reality, elevating moths and other insectoid creatures to great heights. They're not as scary their old world counterparts, and are by large quite craven. 
+</LeftPictureCard>
+
+<LeftPictureCard imageAlt="Wingkin Chiro">
+    ### Chiro
+    By the grace of the Dream, noctural bats were released from the night and given sight as the Chiro. Instict sometimes wins however, and the Chiro have a tendency towards making behavioral tics like mouth clicking and vocal stims.
+</LeftPictureCard>
+
+<LeftPictureCard imageAlt="Wingkin Stygia">
+    ### Stygia
+    From rock and stone, the Dream birthed the Stygia, Wingkin based on gargoyles, grotesques, and imps. Stygia vary wildly in personality, ranging from easygoing and slow, to quick-tempered and mischievous. 
+</LeftPictureCard>
+
+Read more about these Wingkin in the [Lore](/lore) section!
+
+<h3 id="motivation">Motivation</h3>
+
+Alates Raiders come in all shapes and sizes. And you, as a player, also come into this game with differing MMO raiding and TTRPG experience. These motivations are a metagaming way to define how you, as a player, and you, as the character, feel about your experience as a raider. Each of these also comes with heavy mechanical bonuses, so think of these like the bonuses you pick at the start of a roguelike run (Neow from Slay the Spire).
+
+You can choose one that suits you or your character, or just roll a random one and run with it.
+
+<D6RollResult
+    outcomes={["Leader", "Battle-Hungry", "Looter", "Newbie", "Veteran", "Roleplayer"]}
+    prompt="Roll for Motivation"
+    resultTemplate="{result}: {outcome}"
+/>
+
+<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 mb-8">
+    <ContentCard>
+        ### Leader
+        You like to call the shots. You're the raid leader, or maybe the shot caller for your party. The sense of control you get when your minions- I mean, party members, obey is exhilarating.
+
+        #### Effect
+        +2 bonus to the **Scan** action.
+    </ContentCard>
+
+    <ContentCard>
+        ### Battle-Hungry
+        You have an unended lust for battle. You're here to beat up big, grand bosses and nothing will stand in your way. Whose next?!
+
+        #### Effect
+        +2 bonus to Damage rolls.
+    </ContentCard>
+
+    <ContentCard>
+        ### Looter
+        You're an absolute loot goblin. Everyone's here to maybe have fun, beat up some bosses, but you're here to revel all the loot you'll find. Just don't fret when it all gets taken from you at the end of a dungeon run!
+
+        #### Effect
+        Gain 1 extra random reward after each boss fight.
+    </ContentCard>
+
+    <ContentCard>
+        ### Newbie
+        You don't know why you're here. Maybe someone dragged you into this profession, and now you're here for the long run. You're probably out of your depth, but at least you're having fun, right? If anything, you're good at running away from danger!
+
+        #### Effect
+        +1 MV (Movement Value), +1 bonus to movement rolls
+    </ContentCard>
+
+    <ContentCard>
+        ### Veteran
+        This isn't your first raid. You've seen it all, unruly party members, raid team drama, and the struggle to survive. You've got a few tricks up your sleeve to keep yourself alive.
+
+        #### Effect
+        Free Class-specific upgrade reward at the start of a session
+    </ContentCard>
+
+    <ContentCard>
+        ### Roleplayer
+        
+
+        #### Effect
+        Gain 2 extra roleplay skills
+    </ContentCard>
+</div>
+
+<h3 id="skills">Skills</h3>
+
+<ul>
+    <li>What did your character do before being a Raider? </li>
+    <li>What kind of personality do they have? </li>
+    <li>What's one thing/skill/hobby your character takes pride in?</li>
+</ul>
+
+These are the next 3 questions you should answer about your character. These will define both flavour for your character and 3 skills they will get bonuses with during skill checks. Any skill with a bonus will grant **+2** to any relevant skill checks.
+
+<h3 id="classes">Job Classes</h3>
+
+Finally, pick a job class for your character. This is the most important decision, and will steer the course of how you play this character in combat. Each as a similar amount of skills and capabilities, but each plays wildly different from each other. 
+
+Visit the [Job Classes](/rulebook/job-classes) page for more details.
+
+<h2 id="example play">Example Play</h2> 

@@ -1,0 +1,35 @@
+"use client";
+
+import { useState } from "react";
+import D6Roller from "./D6Roller";
+
+type D6RollResultProps = Readonly<{
+    outcomes: readonly [string, string, string, string, string, string];
+    prompt: string;
+    resultTemplate: string;
+}>;
+
+function formatResult(template: string, result: number, outcome: string) {
+    return template.replace(/\{result\}|\{outcome\}/g, (placeholder) =>
+        placeholder === "{result}" ? String(result) : outcome,
+    );
+}
+
+export default function D6RollResult({ outcomes, prompt, resultTemplate }: D6RollResultProps) {
+    const [result, setResult] = useState<number | null>(null);
+    const output =
+        result === null ? prompt : formatResult(resultTemplate, result, outcomes[result - 1]);
+
+    return (
+        <div className="my-6 flex flex-col items-center gap-3">
+            <D6Roller onRoll={setResult} />
+            <p
+                role="status"
+                aria-atomic="true"
+                className="text-center text-sm font-medium text-ink/80"
+            >
+                {output}
+            </p>
+        </div>
+    );
+}

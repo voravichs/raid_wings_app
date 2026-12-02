@@ -1,4 +1,4 @@
-import type { OnThisPageHeading } from "@/components/ui/OnThisPage";
+import type { OnThisPageHeading } from "@/app/rulebook/_components/OnThisPage";
 
 export const rulebookPageHeadings: Record<string, readonly OnThisPageHeading[]> = {
     "/rulebook/overview": [
@@ -6,12 +6,70 @@ export const rulebookPageHeadings: Record<string, readonly OnThisPageHeading[]> 
         { label: "Game Materials", id: "game-materials" },
         { label: "Getting Started", id: "getting-started" },
     ],
-    "/rulebook/session-loop": [
+    "/rulebook/vocabulary": [
+        { label: "Tabletop Role-Playing", id: "tabletop-role-playing" },
+        { label: "Raiding and Combat", id: "raiding-and-combat" },
+        { label: "Dice, Runs, and Progression", id: "dice-runs-and-progression" },
+    ],
+    "/rulebook/rules/session-loop": [
         { label: "Dungeon Runs/ Raid Wings", id: "dungeon-runs-raid-wings" },
         { label: "Character Progession", id: "character-progession" },
     ],
-    "/rulebook/dice": [
-        { label: " Skill Checks", id: "skill-checks" },
-        { label: "Upgrading Dice", id: "upgrading-dice" },
+    "/rulebook/rules/dice": [
+        { label: "Skill Checks", id: "skill-checks" },
+        { label: "Upgrading Dycen", id: "upgrading-dycen" },
+        { label: "Example Play", id: "example-play" },
+    ],
+    "/rulebook/rules/characters": [
+        { label: "Character Creation", id: "character-creation" },
+        { label: "Wingkin", id: "wingkin", level: 3 },
+        { label: "Motivation", id: "motivation", level: 3 },
+        { label: "Skills", id: "skills", level: 3 },
+        { label: "Classes", id: "classes", level: 3 },
+        { label: "Example Play", id: "example-play" },
+    ],
+    "/rulebook/rules/combat-nodes": [
+        { label: "Combat Flow and Feel", id: "combat-flow-and-feel" },
+        { label: "Combat Map & Distances", id: "combat-map" },
+        { label: "Combat Chapters", id: "combat-chapters" },
+    ],
+    "/rulebook/rules/combat-nodes/rounds": [
+        { label: "Standard Single Rounds", id: "standard-single-rounds" },
+        { label: "Standard Double Rounds", id: "standard-double-rounds" },
+        { label: "Counter Rounds", id: "counter-rounds" },
+        { label: "Chase Counter Rounds", id: "chase-counter-rounds" },
+        { label: "Panic Rounds", id: "panic-rounds" },
+        { label: "Fixation Rounds", id: "fixation-rounds" },
+        { label: "Duo Fixed-Order Rounds", id: "duo-fixed-order-rounds" },
+    ],
+    "/rulebook/rules/combat-nodes/player": [
+        { label: "Dycen", id: "dycen" },
+        { label: "Movement", id: "movement" },
+        { label: "Movement in Rounds", id: "movement-in-rounds", level: 3 },
+        { label: "Flying & Height Levels", id: "flying-height-levels", level: 3 },
+        { label: "Dodge Roll", id: "movement-dodge-roll", level: 3 },
+        { label: "Fall Damage", id: "fall-damage", level: 3 },
+        { label: "Forced Movement", id: "forced-movement", level: 3 },
+        { label: "Actions", id: "actions" },
+        { label: "Class Arts", id: "class-arts", level: 3 },
+        { label: "Scan", id: "scan", level: 3 },
+        { label: "Dodge Roll", id: "actions-dodge-roll", level: 3 },
+        { label: "Clash", id: "clash", level: 3 },
+        { label: "Revival Bean", id: "revival-bean", level: 3 },
+        { label: "Use Item", id: "use-item", level: 3 },
+        { label: "Improvise", id: "improvise", level: 3 },
+    ],
+    "/rulebook/rules/combat-nodes/telegraph": [
+        { label: "Telegraphs", id: "telegraphs" },
+        { label: "Scans", id: "scans" },
+        { label: "Scan", id: "scan", level: 3 },
+        { label: "Example Play", id: "example-play", level: 3 },
+    ],
+    "/rulebook/rules/combat-nodes/death": [
+        { label: "Incapacitation & Revival", id: "incapacitation-revival" },
+        { label: "Wipes", id: "wipes" },
+        { label: "Retry the Boss", id: "retry-the-boss", level: 3 },
+        { label: "Replace the Boss", id: "replace-the-boss", level: 3 },
+        { label: "Retry the Dungeon", id: "retry-the-dungeon", level: 3 },
     ],
 };

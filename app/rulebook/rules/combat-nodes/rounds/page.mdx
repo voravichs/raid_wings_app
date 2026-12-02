@@ -1,0 +1,115 @@
+import RulebookCallout from "@/app/rulebook/_components/RulebookCallout";
+
+Core Rules > Combat Nodes > **Round Types**
+
+<div className="h-8" aria-hidden="true" />
+
+# Round Types
+
+At the beginning of every round in combat, the GM will declare what **round type** will be in play. This type is closely tied to the boss mechanic and how parties will interact with it, to allow adequete actions and movement to dodge attacks. These round types may change player characters' AP (action points), MV (movement value), and turn order between bosses and parties.
+
+Every round always begins with a telegraphed attack for a boss mechanic, then afterwards parties will follow the round type for how they will deal with that mechanic and subsequent telegraphs.
+
+Each section in this chapter will detail the various round types, what their modifiers are, and what kind of boss telegraphs they are used for.
+
+<h2 id="standard-single-rounds">Standard Single Rounds</h2>
+
+[TELEGRAPH > PARTY > RESOLVE]
+
+**Modifiers**: None
+
+Standard Single-Telegraph rounds are the most basic of rounds that use the base AP and MV of player characters, with a single telegraph and party round. The telegraphed attack will occur at the end of the round after parties take their turn.
+
+These rounds are used for basic boss telegraphs that don't require specialized movement, defense, terrain, or attacking concerns. This will allow an even mix of using character resources to dodge, attack, or prepare for future rounds.
+
+<RulebookCallout title="Example">
+Your table is facing a rock golem in a basic circular arena that telegraphs floating stones above each party member. After using Scan, the party decides to spread out the area of effect to not overlap them.
+
+This gives every party member ample opportunity to attack, prepare to dodge or clash, or prepare for future rounds.
+</RulebookCallout>
+
+<h2 id="standard-double-rounds">Standard Double Rounds</h2>
+
+[TELEGRAPH > PARTY > RESOLVE/TELEGRAPH > PARTY > RESOLVE]
+
+**Modifiers**: <Dycen /><Dycen /><Dycen />, x2 <MV/>
+
+Standard Double-Telegraph rounds feature 2 sets of boss telegraphs: one at the start of the round, and one after the first telegraph has resolved. Between these telegraphs are party rounds with increased AP and double MV to give parties ample resources to dodge.
+
+These rounds are for sequenced telegraphs that two phases to them. Often, the player positions after the first phase will be unideal for the second phase, prompting increased movement. The first round of telegraphs may also be used to teach parties about how to best deal with the second, more deadly telegraph as well.
+
+<RulebookCallout title="Example">
+Your table is facing a hulking beast that swings a massive club. It telegraphs a swing, determined to be a half arena swing, to its right. After dodging the attack, the boss moves the club to its other hand, hunkers down, and and moves to swing again in a wider arc, requiring the party to move to the other side. 
+</RulebookCallout>
+
+<h2 id="counter-rounds">Counter Rounds</h2>
+
+[TELEGRAPH > PARTY > RESOLVE > PARTY]
+
+**Modifiers**: <Dycen /><Dycen />, +<MV/><MV/>, +<Dycen /><Dycen /> if no damage is taken
+
+Counter Single-Telegraph rounds give the parties an extra round to counterattack after the telegraph resolves. These rounds usually come with more serious movement and defensive concerns within the first party round. 
+
+These rounds are designed to force the party focus on defense, so that they may get the bonus AP upon resolving the mechanic.
+
+<RulebookCallout title="Example">
+The party encounters a boss mechanic that requires players to split up into different height levels and areas on the map to not overlap, requiring much movement. The party splits up carefully and survives the mechanic, striking back in their second round.
+</RulebookCallout>
+
+<h2 id="chase-counter-rounds">Chase Counter Rounds</h2>
+
+[TELEGRAPH > PARTY > RESOLVE/TELEGRAPH > PARTY > RESOLVE > PARTY ]
+
+**Modifiers**: <Dycen /><Dycen />, x2 <MV/>, +<Dycen /><Dycen /> if no damage is taken in both telegraphs
+
+Chase Double-Telegraph rounds feature high movement and dodging. These rounds are usually accompanied by boss telegraphs that have the boss moving far out of attack range, prompting players to give chase while dodging boss mechanics along the way. These rounds are also best for height-level based mechanics with the additional movement available.
+
+Player concerns in this round are meant to be focused on movement. Players want to get in range of the boss again, while also avoiding damage to get the counter bonus.
+
+<RulebookCallout title="Example">
+The boss starts flying to height level 4 and drops meteors down on the party. The party must spend their movement to get to their level, all while dodging the meteors along the way.
+</RulebookCallout>
+
+<h2 id="panic-rounds">Panic Rounds</h2>
+
+[TELEGRAPH > PLAYER > BOSS ....]
+
+**Modifiers**: <Dycen />
+
+Panic rounds put the players on the back foot, reducing the available actions as the boss primes a fast-resolving mechanic. These rounds are usually for mechanics that will target each player in sequence rather than the party as a whole, requiring individual player actions to keep them and party safe.
+
+Players may go in any order they desire, but every player only gets 1 turn to act.
+
+Given the lowered AP, players are incentived to go on the defense, preparing to dodge, clash, or move away.
+
+<RulebookCallout title="Example">
+The boss records all the current player positions, the leaps into the air to stomp each of the recorded positions. The party takes note of their current positions and formulates a turn order to dodge these stomps with the least amount of damage.
+</RulebookCallout>
+
+<h2 id="fixation-rounds">Fixation Rounds</h2>
+
+[TELEGRAPH > FIXATED PLAYER > RESOLVE/TELEGRAPH > REST OF THE PARTY > RESOLVE]
+
+**Modifiers**: <Dycen /><Dycen /><Dycen /><Dycen /> to focused random player, or <Dycen /><Dycen /><Dycen /> to focused selected player, <Dycen /><Dycen /> to everyone else
+
+Fixation rounds feature a boss targeting a random player or a selectable player for a mechanic. Parties may choose either option, and gets benefits for having the selection be random rather than targeted. The boss will attack that player for a mechanic, while giving all other players a separate mechanic to deal with, either related or unrelated to the fixated player's mechanic. 
+
+<RulebookCallout title="Example">
+The boss casts a large fireball spell over their head, with a searing chain heading towards the party. As the rest of the party is damaged, their Warden decides to take the chain and run far away from the party to prepare and clash with it. The rest of the party will deal with the fireball's AOE debris after the clash resolves.
+</RulebookCallout>
+
+<h2 id="duo-fixed-order-rounds">Duo Fixed-Order Rounds</h2>
+
+[TELEGRAPH > DUO > RESOLVE > DUO > RESOLVE .... > ODD PARTY MEMBER]
+
+**Modifiers**: <Dycen /><Dycen /><Dycen /><Dycen /> shared between the duo, <Dycen /><Dycen /><Dycen /> to the odd party member
+
+Duo Fixed-Order rounds pairs party members together and automatically assigns their turn order. The boss will telegraph a mechanic that will affect each duo in ways that the duo of players needs to resolve gracefully, and in ways to not affect the rest of the party.
+
+This round type is affected by the amount of players at the table. Namely, if the number of players is odd, you will be left with one player that isn't affected by any mechanics taking their turn last.
+
+GMs should prioritize pairing players that synergize well with each other to promote teamwork.
+
+<RulebookCallout title="Example">
+The boss, during their telegraph, pulls all players to the center of the arena and chains pairs of them together in thorny manacles. The party tries to break the manacles apart by increasing the distance between the pairs from each other during their shared turns.
+</RulebookCallout>

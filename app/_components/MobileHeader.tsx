@@ -6,7 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 import { FiMenu, FiMail, FiX } from "react-icons/fi";
 import { FaBluesky } from "react-icons/fa6";
-import { navItems } from "@/util/CONSTANTS";
+import { navItems } from "@/util/navitems";
 
 type MobileHeaderProps = {
     isSuperWide: boolean;

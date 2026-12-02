@@ -1,0 +1,137 @@
+import ContentCard from "@/components/ui/ContentCard";
+import RulebookCallout from "@/app/rulebook/_components/RulebookCallout";
+
+Core Rules > Combat Nodes > **Player Actions**
+
+<div className="h-8" aria-hidden="true" />
+
+# Player Actions
+<sub><Dycen /> <MV/><Dycen /><MV/><Dycen /><MV/><Dycen /><MV/><Dycen /><MV/><Dycen /><MV/><Dycen /><MV/><Dycen /><MV/><Dycen /></sub>
+
+Player characters are given a variable amount of actions each round depending on the round type. It's important as a player to know what you can and can't do with the resources you are given each round.
+
+<h2 id="dycen"><Dycen style={{ width: "2rem", height: "2rem", color: "white" }} /> Dycen</h2>
+
+*Raid Wings* is designed to give players a variety of ways to deal damage or be defensive on their rounds. Each action, represented by **Dycen** with the <Dycen /> symbol. Every action that spends <Dycen /> will use your player character's Dycen to roll for values, such as damage, dodge roll distance, and more.
+
+Refer to the [Dice](/rulebook/rules/dice) page for more information on Dycen.
+
+<h2 id="movement"><MV style={{ width: "2rem", height: "2rem", filter: "brightness(0) invert(1)" }} /> Movement</h2>
+
+You are given a separate pool for movement each turn, represented by <MV/>, or **MV**.
+
+<h3 id="movement-in-rounds">Movement in Rounds</h3>
+
+You may move at any time when it is a party turn. You may split movement and spend <MV/> while other players are moving. If a round type does not have party turns and rather individual or paired turns, you may only move during those turns. 
+
+Any movement not spent during a turn will carry over into any additional party turns wihtin a round. For instance, if you have 12 <MV/> in a Standard Double-Telegraph round and spend only 5 <MV/> in the first party turn, you have 7 <MV/> to spend in the second party turn.
+
+<h3 id="flying-height-levels">Flying & Height Levels</h3>
+
+Arenas in *Raid Wings* are 3D spaces that are represented by 2D height levels. A player character may ascend 1 height level with <MV/><MV/> (**2 MV**), or descend with <MV/> (**1 MV**) during their movement. While airborne at different height levels, characters may spend <MV/> normally.
+
+Being at different height levels may interact with character abilities and boss mechanics in different ways. Bosses may also ascend height levels, or force move player characters to different height levels.
+
+<h3 id="movement-dodge-roll">Dodge Roll</h3>
+
+Players who take the **Dodge Roll** action anticipate a boss's attack and prepare to move out of the way. They spend <Dycen /> (**1 Dycen**) and roll to gain extra movement. This movement gets added onto the pool of <MV /> allowing further movement during the turn. 
+
+If a player has used the **Dodge Roll** action and a boss attack is going to hit them, they may spend your available pool of <MV /> to move out of the way in a single direction. This <MV /> can only be spent on the same height level, you may *not* ascend or descend with this dodge.
+
+<h3 id="fall-damage">Fall Damage</h3>
+
+There is no fall damage within *Raid Wings*,  unless a boss mechanic specifies a player will take damage from falling. 
+Alates can naturally fly and catch themselves before hitting the ground in most cases.
+
+<h3 id="forced-movement">Forced Movement</h3>
+
+Some abilities may force a character to move a certain amount of <MV/> in a certain direction. If this movement causes an entity to hit another solid non-entity such as a wall, the movement ends and the entity takes 1 HP damage per <MV/> remaining. If an entity if force-moved into another entity, both targets take HP damage based on the <MV/>.
+
+
+<h2 id="actions">Actions</h2>
+
+Each action can be repeated multiple times per turn.
+
+<div className="space-y-4 mt-4">
+
+<ContentCard>
+
+<h3 id="class-arts">Class Arts</h3>
+
+**Cost**: Variable <MV/><Dycen/>
+
+Each job class has 4 *Class Arts** that cost variable amounts of resources: **Light Arts*, **Heavy Arts**, **Technical Arts**, and **Defensive Arts**. Player characters may use these in rotation in different ways to deal damage, defend themselves, or prepare for future turns.
+
+</ContentCard>
+
+<ContentCard>
+
+<h3 id="scan">Scan</h3>
+
+**Cost**: <MV/><MV/> or <Dycen/>
+
+When a boss telegraphs an attack, a player may use the **Scan** action to glean certain pieces of information about the attack to better react to and dodge the attack. When a player character declares they will scan, they will roll their <Dycen/>. The number rolled determines how much information is gleaned about the boss mechanic.
+
+Each boss mechanic has a specific order in which information is revealed about the attack, starting from most obvious to critical information for planning to dodge the mechanic. 
+
+Visit the [Telegraphs](/rulebook/rules/combat-nodes/telegraph) page for more details.
+
+</ContentCard>
+
+<ContentCard>
+
+<h3 id="actions-dodge-roll">Dodge Roll</h3>
+
+**Cost**: <Dycen/>
+
+Roll <Dycen/> and add the value to your <MV/> pool. You gain the **Dodging** status until the start of the next round.
+
+While you have the **Dodging** status, when a boss mechanic would hit you, you may spend your pool of <MV/> to move out of the way. This movement can only be in one straight direction, and cannot be used to ascend or descend height levels.
+
+</ContentCard>
+
+<ContentCard>
+
+<h3 id="clash">Clash</h3>
+
+**Cost**: Variable <Dycen/>
+
+Choose a number of your available <Dycen/> to dedicate to mitigating damage for this turn. If you take damage from a boss mechanic this turn, roll the dedicated clashing <Dycen/> and reduce the damage by the total value rolled. This roll may reduce damage to 0. 
+
+</ContentCard>
+
+<ContentCard>
+
+<h3 id="revival-bean">Revival Bean</h3>
+
+**Cost**: <Dycen/><Dycen/>
+
+Toss a Revival Bean to a fallen party member that you can see that is at 0 HP. They revive at half of their health and can act in the current turn.
+
+<RulebookCallout title="Lore">
+Whether by capricious fortune or by the will of the Tree of Dreams, a certain sky island is host to a crop of **Revival Beans** that revitalize the body in miraculous ways. This farm is run by former Phoenix raiders that used their knowledge to better the world. While they are grown for mostly medicinal purposes, a small few are set aside for raiders to use in their campaigns.
+</RulebookCallout>
+
+</ContentCard>
+
+<ContentCard>
+
+<h3 id="use-item">Use Item</h3>
+
+**Cost**: Variable <Dycen/>
+
+Use an item from your inventory. Items have their own range of use and costs specified in the item description.
+
+</ContentCard>
+
+<ContentCard>
+
+<h3 id="improvise">Improvise</h3>
+
+**Cost**: <Dycen/>, refunded if it's extra clever or in-character
+
+Perform an action that would warrant a skill check. This can affect, deal damage, and cause status effects to the boss. You may also search for items in the environment or ask the GM if certain items are available for you to use.
+
+</ContentCard>
+
+</div>

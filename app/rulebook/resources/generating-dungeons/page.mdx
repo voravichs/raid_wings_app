@@ -1,0 +1,13 @@
+import DungeonGraphVisualizer from "@/app/rulebook/resources/generating-dungeons/_components/DungeonGraphVisualizer";
+
+Resources > **Randomized Dungeons**
+
+<div className="h-8" aria-hidden="true" />
+
+# Generating Dungeons
+
+Like many good roguelikes/roguelites, *Raid Wings* features dungeons with randomized layers of rooms that encourage players to plan ahead as they progress. Since healing will be scarce, randomized dungeons force players to be economical with choosing fights and rewards, while also adding excitement and risk.
+
+Roll a d4 for each non-boss layer to determine its size, rerolling 1s, for 2 to 4 rooms. Each boss layer contains one boss. Roll a d20 for each non-boss room: 1–3 is gold, 4–6 is an item, 7–9 is an upgrade, 10–12 is a positive event, 13–15 is a negative event, 16–18 is a shop, and 19–20 is lore. Non-boss room types cannot repeat within a layer. Shops are limited to one per dungeon and cannot appear on layers 2 or 3. A rest is guaranteed before the final boss.
+
+<DungeonGraphVisualizer />

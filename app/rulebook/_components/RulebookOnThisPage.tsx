@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import OnThisPage from "@/components/ui/OnThisPage";
+import OnThisPage from "./OnThisPage";
 import { rulebookPageHeadings } from "@/util/rulebookPageHeadings";
 
 export default function RulebookOnThisPage() {

@@ -12,8 +12,9 @@ export const rulebookMdxStyles = {
         [&_h2]:py-1 [&_h2]:pr-8 [&_h2]:pl-8 [&_h2]:font-serif [&_h2]:text-3xl [&_h2]:leading-tight [&_h2]:font-bold [&_h2]:tracking-tight [&_h2]:text-white
         sm:[&_h2]:-ml-8 sm:[&_h2]:pl-8 lg:[&_h2]:-ml-12 lg:[&_h2]:pl-12
     `,
-    h3: "[&_h3]:scroll-mt-8 [&_h3]:mt-8 [&_h3]:font-serif [&_h3]:text-2xl [&_h3]:leading-snug [&_h3]:font-semibold",
+    h3: "[&_h3]:scroll-mt-8 [&_h3]:mt-8 [&_h3]:font-serif [&_h3]:text-2xl [&_h3]:leading-snug [&_h3]:font-semibold [&_h3]:font-bold [&_h3]:text-sky-dark",
     h4: "[&_h4]:scroll-mt-8 [&_h4]:mt-6 [&_h4]:font-sans [&_h4]:text-lg [&_h4]:leading-snug [&_h4]:font-bold [&_h4]:tracking-wide",
+    strong: "[&_strong]:font-extrabold [&_strong]:text-sky-dark",
     paragraph: "[&_p]:mt-4 [&_p]:leading-7 [&_p]:text-ink/80",
     unorderedList: "[&_ul]:my-4 [&_ul]:ml-6 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:text-ink/80",
     listItem: "[&_li]:pl-1 [&_li]:leading-7",

@@ -1,0 +1,63 @@
+import RulebookCallout from "@/app/rulebook/_components/RulebookCallout";
+import ContentCard from "@/components/ui/ContentCard";
+
+Core Rules > Combat Nodes > **Telegraphs**
+
+<div className="h-8" aria-hidden="true" />
+
+# Telegraphs
+
+*Raid Wings* is designed so that every attack *can* be dodged, but *how* you dodge those attacks is not immediately obvious. There is of course the difference in understanding between people at the table who have raided before or have played mechanically heavy games where coordination is key, but also the in-character experience of the player characters figuring out what the boss in front of them is doing.
+
+This is why bosses have very clear tells and telegraphs that they will use to signal what they will do next. These are *not* not necessarily AOE markers on the ground to exactly tell players where to stand to not die in the coming turn. As this is a TTRPG, there is a level of abstraction and interpretation with boss telegraphs.
+
+<RulebookCallout title="Lore">
+The influence of the Dream Seeds on the area around dungeons is palpable. Raiders have noted that the adversaries they fight in dungeons act more arrogant and haughty to the invaders to their lairs, even if they were perfectly intelligent, cunning, and secretive people before. These "bosses" have been known to shout out names to their attacks, make theatrical motions before their enemies, and taunt their enemies into dodging their attacks on purpose.
+
+Scholars are stumped, and chalk it up to the Dream as they always do. This is the world the Dream wants to build, they suppose.
+</RulebookCallout>
+
+<h2 id="telegraphs">Telegraphs</h2>
+
+At the start of the round, and in the middle of various round types, a boss will perform a **telegraph** before the party to announce their next move. These telegraphed boss mechanics, and the way they resolve, is the main way bosses can deal damage to player characters.
+
+A telegraph is always accompanied by an attack name, whether the boss says it aloud or not. A single telegraphed attack has many properties associated with it that categorize every aspect of the attack. Below is a list of all the properties:
+- **Name**: Always given, a catchy name for the attack
+- **Flavour Text**: Descriptions of the attack that may be fun facts or give critial information
+- **Tags**: Labels for the area, range, and boss behavior during certain mechanics
+- **Targets/Sequence**: Who the boss will target, and if applicable, in what sequence
+- **Type Dycen Used**: If a boss has multiple Dycen, specifies which one is used for the mechanic
+- **Number of Dycen Used**: The number of Dycen used to calculate damage
+
+Upon seeing the telegraph, players may choose to ignore it, at their own peril, or guess at the solution and position accordingly. However, the better solution is to use the **Scan** action.
+
+<h2 id="scans">Scans</h2>
+
+<div className="mt-4"/>
+
+<ContentCard>
+
+<h3 id="scan">Scan</h3>
+
+**Cost**: <MV/><MV/> or <Dycen/>
+
+When a boss telegraphs an attack, a player may use the **Scan** action to glean certain pieces of information about the attack to better react to and dodge the attack. When a player character declares they will scan, they will roll their <Dycen/>. The number rolled determines how much information is gleaned about the boss mechanic.
+
+Each boss mechanic has a specific order in which information is revealed about the attack, starting from most obvious to critical information for planning to dodge the mechanic. 
+
+</ContentCard>
+
+<h3 id="example-play">Example Play</h3>
+
+The party encounters a rabid Avia during their dungeon run. They engage combat and the Avia starts telegraphing an attack called Biting Winds, swirling winds around them. The GM tells the party that they can feel a slight tug in the wind towards the boss.
+
+One of the party members decides to **Scan** with a <Dycen/>. They roll a 3 on their <Dycen/>, giving them the following 3 pieces of information:
+- **Tags**: Area of Effect, Forced Movement
+- **Targets**: Raidwide
+
+Not satisfied with this level of information, another player also decides to **Scan** with their <Dycen/>, rolling a 6. This gives them the rest of the information:
+- **Tags**: Area of Effect, **2 <MV/>** Forced Movement, **Pull**, **3 <MV/>** Point-Blank
+- **Targets**: Raidwide
+- **Dycen**: **2d8**
+- **Flavour Text**: The rabid Avia channels the winds around them to create a current that pulls enemies in, slicing them to ribbons when they get too close.
+

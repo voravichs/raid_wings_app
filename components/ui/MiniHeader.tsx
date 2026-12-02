@@ -6,7 +6,7 @@ import { FiMail, FiMenu, FiX } from "react-icons/fi";
 import { FaBluesky } from "react-icons/fa6";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
-import { navItems } from "@/util/CONSTANTS";
+import { navItems } from "@/util/navitems";
 
 export default function MiniHeader() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
