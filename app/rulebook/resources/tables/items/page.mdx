@@ -1,0 +1,12 @@
+import UpgradeLootTable from "../_components/UpgradeLootTable";
+import { itemData } from "./itemData";
+
+Take Flight > Tables > **Items**
+
+<div className="h-8" aria-hidden="true" />
+
+# Items
+
+Roll a d100 and use the range shown to determine one of the 20 item results.
+
+<UpgradeLootTable entries={itemData} dieSides={20} upgradeLabel="Item" showNameColumn d100Conversion />

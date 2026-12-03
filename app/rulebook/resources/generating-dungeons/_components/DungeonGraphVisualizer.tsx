@@ -13,24 +13,18 @@ const INITIAL_SEED = "raid-wings";
 const NODE_STYLES: Record<NodeKind, string> = {
     start: "bg-emerald-700 border-emerald-900 text-white",
     boss: "bg-red-700 border-red-900 text-white",
-    elite: "bg-rose-700 border-rose-900 text-white",
-    gold: "bg-amber-400 border-amber-700 text-ink",
-    item: "bg-cyan-600 border-cyan-800 text-white",
+    loot: "bg-amber-400 border-amber-700 text-ink",
+    lore: "bg-cyan-700 border-cyan-900 text-white",
     upgrade: "bg-fuchsia-600 border-fuchsia-800 text-white",
-    positiveEvent: "bg-violet-600 border-violet-800 text-white",
-    negativeEvent: "bg-rose-500 border-rose-800 text-white",
-    shop: "bg-indigo-700 border-indigo-700 text-white",
-    lore: "bg-sky-700 border-sky-900 text-white",
-    rest: "bg-sky-dark border-sky-dark text-white",
+    event: "bg-orange-600 border-orange-800 text-white",
+    shop: "bg-teal-700 border-teal-900 text-white",
+    rest: "bg-slate-600 border-slate-800 text-white",
 };
 
 function getNodeLabel(node: DungeonNode, map: DungeonMap): string {
     if (node.id === map.startId) return "Start";
     if (map.finalId !== null && node.id === map.finalId) return "Final boss";
-    if (node.kind === "elite") return "Elite boss";
     if (node.kind === "boss") return "Boss";
-    if (node.kind === "positiveEvent") return "Event (positive)";
-    if (node.kind === "negativeEvent") return "Event (negative)";
     return node.kind[0].toUpperCase() + node.kind.slice(1);
 }
 

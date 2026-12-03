@@ -1,4 +1,5 @@
 import DungeonGraphVisualizer from "@/app/rulebook/resources/generating-dungeons/_components/DungeonGraphVisualizer";
+import EventWeightTable from "@/app/rulebook/resources/generating-dungeons/_components/EventWeightTable";
 
 Resources > **Randomized Dungeons**
 
@@ -8,6 +9,23 @@ Resources > **Randomized Dungeons**
 
 Like many good roguelikes/roguelites, *Raid Wings* features dungeons with randomized layers of rooms that encourage players to plan ahead as they progress. Since healing will be scarce, randomized dungeons force players to be economical with choosing fights and rewards, while also adding excitement and risk.
 
-Roll a d4 for each non-boss layer to determine its size, rerolling 1s, for 2 to 4 rooms. Each boss layer contains one boss. Roll a d20 for each non-boss room: 1–3 is gold, 4–6 is an item, 7–9 is an upgrade, 10–12 is a positive event, 13–15 is a negative event, 16–18 is a shop, and 19–20 is lore. Non-boss room types cannot repeat within a layer. Shops are limited to one per dungeon and cannot appear on layers 2 or 3. A rest is guaranteed before the final boss.
+## Dungeon Generation (Manual)
+
+The dungeon has 12 layers:
+- Layer 1 is the starting node
+- Layers 2, 5, and 8 are boss layers
+- Layers 3, 4, 6, 7, 9, and 10 are event layers
+- Layer 11 is a rest node
+- Layer 12 is the final boss
+
+Each event layer has 4 points to spend generating event nodes. Roll a d6 and add the matching event below if it has not already appeared in the layer and its weight fits the remaining points. Otherwise, reroll. Subtract the event's weight from the remaining points, then repeat until no unused event fits.
+
+You may want to limit certain nodes to have a maximum. For instance, you may only want 1-2 lore nodes total within your dungeon, only need to prepare at most 2-3 event nodes. In those cases, if you go beyond your desired maximum, reroll the nodes. 
+
+<EventWeightTable />
+
+## Dungeon Generator
+
+This seeded dungeon generator uses the manual rules above without any maximum restrictions on nodes. You can use this dungeon and edit it as necessary to your liking.
 
 <DungeonGraphVisualizer />

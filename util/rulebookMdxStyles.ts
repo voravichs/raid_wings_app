@@ -17,6 +17,7 @@ export const rulebookMdxStyles = {
     strong: "[&_strong]:font-extrabold [&_strong]:text-sky-dark",
     paragraph: "[&_p]:mt-4 [&_p]:leading-7 [&_p]:text-ink/80",
     unorderedList: "[&_ul]:my-4 [&_ul]:ml-6 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:text-ink/80",
+    orderedList: "[&_ol]:my-4 [&_ol]:ml-6 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:marker:font-semibold [&_ol]:marker:text-sky-dark [&_ol]:text-ink/80 [&_ol_ol]:mt-2 [&_ol_ol]:mb-0 [&_ol_ol]:ml-6",
     listItem: "[&_li]:pl-1 [&_li]:leading-7",
     link: "[&_a]:font-medium [&_a]:text-sky-dark [&_a]:underline [&_a]:decoration-sky-dark/40 [&_a]:underline-offset-4 [&_a]:transition-colors [&_a]:duration-150 [&_a:hover]:text-sky-dark/80 [&_a:hover]:decoration-sky-dark [&_a:focus-visible]:rounded-sm [&_a:focus-visible]:outline-none [&_a:focus-visible]:ring-2 [&_a:focus-visible]:ring-sky [&_a:focus-visible]:ring-offset-2",
     subtitle: "[&_sub]:mt-0 [&_sub]:mb-6 [&_sub]:block [&_sub]:align-baseline [&_sub]:text-xl [&_sub]:leading-8 [&_sub]:text-ink/70",

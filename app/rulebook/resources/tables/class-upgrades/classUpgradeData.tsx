@@ -1,0 +1,66 @@
+import type { LootTableEntry } from "../lootTableTypes";
+
+type ClassId = "astra" | "blitz" | "phoenix" | "quill" | "warden" | "zephyr";
+
+export const classUpgradeData = {
+    astra: [
+        { roll: 1, name: "", upgrade: <></> },
+        { roll: 2, name: "", upgrade: <></> },
+        { roll: 3, name: "", upgrade: <></> },
+        { roll: 4, name: "", upgrade: <></> },
+        { roll: 5, name: "", upgrade: <></> },
+        { roll: 6, name: "", upgrade: <></> },
+        { roll: 7, name: "", upgrade: <></> },
+        { roll: 8, name: "", upgrade: <></> },
+    ],
+    blitz: [
+        { roll: 1, name: "", upgrade: <></> },
+        { roll: 2, name: "", upgrade: <></> },
+        { roll: 3, name: "", upgrade: <></> },
+        { roll: 4, name: "", upgrade: <></> },
+        { roll: 5, name: "", upgrade: <></> },
+        { roll: 6, name: "", upgrade: <></> },
+        { roll: 7, name: "", upgrade: <></> },
+        { roll: 8, name: "", upgrade: <></> },
+    ],
+    phoenix: [
+        { roll: 1, name: "", upgrade: <></> },
+        { roll: 2, name: "", upgrade: <></> },
+        { roll: 3, name: "", upgrade: <></> },
+        { roll: 4, name: "", upgrade: <></> },
+        { roll: 5, name: "", upgrade: <></> },
+        { roll: 6, name: "", upgrade: <></> },
+        { roll: 7, name: "", upgrade: <></> },
+        { roll: 8, name: "", upgrade: <></> },
+    ],
+    quill: [
+        { roll: 1, name: "", upgrade: <></> },
+        { roll: 2, name: "", upgrade: <></> },
+        { roll: 3, name: "", upgrade: <></> },
+        { roll: 4, name: "", upgrade: <></> },
+        { roll: 5, name: "", upgrade: <></> },
+        { roll: 6, name: "", upgrade: <></> },
+        { roll: 7, name: "", upgrade: <></> },
+        { roll: 8, name: "", upgrade: <></> },
+    ],
+    warden: [
+        { roll: 1, name: "", upgrade: <></> },
+        { roll: 2, name: "", upgrade: <></> },
+        { roll: 3, name: "", upgrade: <></> },
+        { roll: 4, name: "", upgrade: <></> },
+        { roll: 5, name: "", upgrade: <></> },
+        { roll: 6, name: "", upgrade: <></> },
+        { roll: 7, name: "", upgrade: <></> },
+        { roll: 8, name: "", upgrade: <></> },
+    ],
+    zephyr: [
+        { roll: 1, name: "", upgrade: <></> },
+        { roll: 2, name: "", upgrade: <></> },
+        { roll: 3, name: "", upgrade: <></> },
+        { roll: 4, name: "", upgrade: <></> },
+        { roll: 5, name: "", upgrade: <></> },
+        { roll: 6, name: "", upgrade: <></> },
+        { roll: 7, name: "", upgrade: <></> },
+        { roll: 8, name: "", upgrade: <></> },
+    ],
+} satisfies Record<ClassId, readonly LootTableEntry[]>;

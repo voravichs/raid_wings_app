@@ -1,0 +1,14 @@
+import UpgradeLootTable from "../_components/UpgradeLootTable";
+import { passiveData } from "./passiveData";
+
+Resources > Tables > **Passives**
+
+<div className="h-8" aria-hidden="true" />
+
+# Passives
+
+Roll a d100 and use the range shown to determine one of the 20 passive results.
+
+*Enhanced Values in []*
+
+<UpgradeLootTable entries={passiveData} dieSides={20} upgradeLabel="Passive" showNameColumn d100Conversion />

@@ -47,6 +47,23 @@ Alates can naturally fly and catch themselves before hitting the ground in most 
 
 Some abilities may force a character to move a certain amount of <MV/> in a certain direction. If this movement causes an entity to hit another solid non-entity such as a wall, the movement ends and the entity takes 1 HP damage per <MV/> remaining. If an entity if force-moved into another entity, both targets take HP damage based on the <MV/>.
 
+<h2 id="clash">Clashing</h2>
+
+When player characters are about to take damage from a boss's telegraphed mechanic, they may declare a **clash** with the attack. When a player declares so, they dedicate an amount of <Dycen/> they have within the turn to mitigate the damage of the attack. The boss's damage is rolled, and the clashing player rolls their clashing dice to reduce the damage by the value rolled. This damage reduction may reduce the damage taken to 0.
+
+Clashing is a defensive option, first and foremost. Unlike the **Dodge Roll** action, clashing guarantees some damage mitigation. *Some* attacks may not be able to be dodged, while *all* attacks can be clashed.
+
+<div className="h-8" aria-hidden="true" />
+
+<ContentCard>
+
+<h3 id="example-play">Example Play</h3>
+
+The GM declares the current round type to be a Fixation Round. One player, Klein, gets targeted with a massive AOE, and through **Scan** they see that no amount of movement or dodging will stop this attack. 
+
+Klein braces up and declares they will spend <Dycen/><Dycen/><Dycen/> to clash the attack, as the **Scan** found that the boss is also using <Dycen/><Dycen/><Dycen/> for this attack. The boss rolls for damage and gets a total of 16 on their rolls, while Klein rolls 14 on their clash. Klein takes **2 damage** total.
+
+</ContentCard>
 
 <h2 id="actions">Actions</h2>
 
@@ -87,16 +104,6 @@ Visit the [Telegraphs](/rulebook/rules/combat-nodes/telegraph) page for more det
 Roll <Dycen/> and add the value to your <MV/> pool. You gain the **Dodging** status until the start of the next round.
 
 While you have the **Dodging** status, when a boss mechanic would hit you, you may spend your pool of <MV/> to move out of the way. This movement can only be in one straight direction, and cannot be used to ascend or descend height levels.
-
-</ContentCard>
-
-<ContentCard>
-
-<h3 id="clash">Clash</h3>
-
-**Cost**: Variable <Dycen/>
-
-Choose a number of your available <Dycen/> to dedicate to mitigating damage for this turn. If you take damage from a boss mechanic this turn, roll the dedicated clashing <Dycen/> and reduce the damage by the total value rolled. This roll may reduce damage to 0. 
 
 </ContentCard>
 
