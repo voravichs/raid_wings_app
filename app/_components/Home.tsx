@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 const homeLinks = [
     { label: 'Lore', href: '/lore' },
-    { label: 'Rulebook', href: '/rulebook/overview' },
+    { label: 'Rulebook', href: '/rulebook/introduction/overview' },
     { label: 'VTT', href: '/vtt' },
     { label: 'Downloads', href: '/download' },
 ];

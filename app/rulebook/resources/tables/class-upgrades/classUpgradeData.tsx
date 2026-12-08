@@ -1,6 +1,6 @@
 import type { LootTableEntry } from "../lootTableTypes";
 
-type ClassId = "astra" | "blitz" | "phoenix" | "quill" | "warden" | "zephyr";
+type ClassId = "astra" | "gambit" | "phoenix" | "quill" | "warden" | "zephyr";
 
 export const classUpgradeData = {
     astra: [
@@ -13,7 +13,7 @@ export const classUpgradeData = {
         { roll: 7, name: "", upgrade: <></> },
         { roll: 8, name: "", upgrade: <></> },
     ],
-    blitz: [
+    gambit: [
         { roll: 1, name: "", upgrade: <></> },
         { roll: 2, name: "", upgrade: <></> },
         { roll: 3, name: "", upgrade: <></> },

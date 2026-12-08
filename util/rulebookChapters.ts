@@ -2,8 +2,9 @@ export const rulebookChapters = [
     {
         title: "Introduction",
         links: [
-            { label: "Overview", href: "/rulebook/overview" },
-            { label: "Common Vocabulary", href: "/rulebook/vocabulary" },
+            { label: "Overview", href: "/rulebook/introduction/overview" },
+            { label: "Core Tenets", href: "/rulebook/introduction/core-tenets" },
+            { label: "Common Vocabulary", href: "/rulebook/introduction/vocabulary" },
         ],
     },
     {
@@ -36,12 +37,12 @@ export const rulebookChapters = [
                 label: "Job Classes",
                 href: "/rulebook/resources/job-classes",
                 children: [
-                    { label: "Astra", href: "/rulebook/character-creation/astra" },
-                    { label: "Blitz", href: "/rulebook/character-creation/blitz" },
-                    { label: "Phoenix", href: "/rulebook/character-creation/phoenix" },
-                    { label: "Quill", href: "/rulebook/character-creation/quill" },
-                    { label: "Warden", href: "/rulebook/character-creation/warden" },
-                    { label: "Zephyr", href: "/rulebook/character-creation/zephyr" },
+                    { label: "Astra", href: "/rulebook/resources/job-classes/astra" },
+                    { label: "Gambit", href: "/rulebook/resources/job-classes/gambit" },
+                    { label: "Phoenix", href: "/rulebook/resources/job-classes/phoenix" },
+                    { label: "Quill", href: "/rulebook/resources/job-classes/quill" },
+                    { label: "Warden", href: "/rulebook/resources/job-classes/warden" },
+                    { label: "Zephyr", href: "/rulebook/resources/job-classes/zephyr" },
                 ],
             },
             { label: "Generating Dungeons", href: "/rulebook/resources/generating-dungeons" },

@@ -3,6 +3,24 @@ import type { MDXComponents } from "mdx/types";
 import Image from "next/image";
 import { FaDiceD6 } from "react-icons/fa6";
 
+// Shared UI components
+import ContentCard from "@/components/ui/ContentCard";
+import GradientRule from "@/components/ui/GradientRule";
+import JobClassStats from "@/components/ui/JobClassStats";
+import { LeftPictureCard, RightPictureCard } from "@/components/ui/PictureCard";
+import RulebookCallout from "@/components/ui/RulebookCallout";
+import RulebookPageNavigation from "@/components/ui/RulebookPageNavigation";
+import TagList from "@/components/ui/TagList";
+
+// Shared dice components
+import D6RollResult from "@/components/dice/D6RollResult";
+import DiceContestComparison from "@/components/dice/DiceContestComparison";
+
+// Rulebook resource components
+import UpgradeLootTable from "@/app/rulebook/resources/tables/_components/UpgradeLootTable";
+import DungeonGraphVisualizer from "@/app/rulebook/resources/generating-dungeons/_components/DungeonGraphVisualizer";
+import EventWeightTable from "@/app/rulebook/resources/generating-dungeons/_components/EventWeightTable";
+
 function MdxFaDiceD6({
     className,
     ...props
@@ -40,5 +58,18 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
         ...components,
         Dycen: MdxFaDiceD6,
         MV: MdxMovementIcon,
+        RulebookPageNavigation,
+        JobClassStats,
+        RulebookCallout,
+        ContentCard,
+        GradientRule,
+        TagList,
+        LeftPictureCard,
+        RightPictureCard,
+        D6RollResult,
+        DiceContestComparison,
+        UpgradeLootTable,
+        DungeonGraphVisualizer,
+        EventWeightTable,
     };
 }

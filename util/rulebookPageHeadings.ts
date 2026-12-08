@@ -1,12 +1,12 @@
 import type { OnThisPageHeading } from "@/app/rulebook/_components/OnThisPage";
 
 export const rulebookPageHeadings: Record<string, readonly OnThisPageHeading[]> = {
-    "/rulebook/overview": [
+    "/rulebook/introduction/overview": [
         { label: "Who are you?", id: "who-are-you" },
         { label: "Game Materials", id: "game-materials" },
         { label: "Getting Started", id: "getting-started" },
     ],
-    "/rulebook/vocabulary": [
+    "/rulebook/introduction/vocabulary": [
         { label: "Tabletop Role-Playing", id: "tabletop-role-playing" },
         { label: "Raiding and Combat", id: "raiding-and-combat" },
         { label: "Dice, Runs, and Progression", id: "dice-runs-and-progression" },
