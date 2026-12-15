@@ -86,6 +86,11 @@ export default function WingkinSelection({
                                             ? { duration: 0 }
                                             : { type: "spring", stiffness: 280, damping: 26 }
                                     }
+                                    onClick={() => {
+                                        if (value === option.name) {
+                                            selectWingkin(option.name);
+                                        }
+                                    }}
                                     className={`block cursor-pointer rounded-xl transition-shadow focus-within:ring-2 focus-within:ring-sky ${
                                         value === option.name
                                             ? "ring-2 ring-sky-dark"

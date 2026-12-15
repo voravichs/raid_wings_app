@@ -1,117 +1,26 @@
-Resources > Job Classes > **Gambit**
+import { GAMBIT_CLASS } from "@/util/job-classes/gambit";
 
-<div className="h-8" aria-hidden="true" />
+<p className="mb-8">Resources &gt; Job Classes &gt; <strong>Gambit</strong></p>
 
-# Gambit
+<div className="grid gap-6 sm:grid-cols-[minmax(0,1fr)_20rem] sm:items-center">
+    <div>
+        <h1>{GAMBIT_CLASS.name}</h1>
+        <sub>{GAMBIT_CLASS.subtitle}</sub>
+    </div>
+    <JobClassStats {...GAMBIT_CLASS.stats} display="vitals" />
+</div>
 
-<sub>The Dycen is Cast</sub>
+<TagList tags={GAMBIT_CLASS.tags} />
 
-<TagList tags={["Dycen", "Reroll", "Random"]} />
+<JobClassIntroduction paragraphs={GAMBIT_CLASS.introduction} />
 
-Life is full of uncertainty. The Dycen all Alates raiders hold in their hands is a capricious entity, dictating the fates of many without remorse. As a Gambit, you revel in uncertain futures, for that thrill makes life worth living. You know how to swing the odds in your favor when you go "All In" with your foes.
-
-Gambits learn to harness the full capacity of Dycen. They can hold many Dycen to serve different purposes, and regularly play games of chance to gain an edge in battle. In some cases, they're viewed as thrill-seeking fools gambling away their chance of victory, and in other cases, they're scary clairvoyants that shift the very luck around them.
-
-## Stats
-
-<JobClassStats
-    hp={40}
-    mv={5}
-    roleplaySkill="Misfortune"
-    roleplayDescription="To most people, misfortune seems to follow you around. What they don't know is that it's all confirmation bias and manipulation: you know how to steer everyday occurances into misfortune that may or may not favor you."
-/>
+<JobClassStats {...GAMBIT_CLASS.stats} display="roleplay-trait" />
 
 ## Class Arts
 
-<ClassArtCard
-    id="light-art"
-    artType="Light Art"
-    name="High Roll"
-    description="You only ever roll high."
-    tags={["Attack", "Reroll"]}
-    cost={<Dycen />}
-    target="1 Entity"
-    range="Half Arena"
->
-
-Attack an entity in range, dealing <Dycen/>. 
-
-If any <Dycen/> rolls their minimum value, you may choose to reroll them once and take the new value.
-
-</ClassArtCard>
-
-<ClassArtCard
-    id="heavy-art"
-    artType="Heavy Art"
-    name="All In"
-    description="Time to put your Crystals on the table."
-    tags={["Attack", "Random", "Reroll"]}
-    cost={<>All <Dycen /></>}
-    target="1 Entity"
-    range="Half Arena"
->
-
-For each <Dycen/> spent, deal <Dycen/>.
-
-If multiple different <Dycen/> are used, gain +2 to each <Dycen/> rolled for every different <Dycen/> used.
-
-If any <Dycen/> rolls their minimum value, you may choose to reroll them once and take the new value.
-
-</ClassArtCard>
-
-<ClassArtCard
-    id="special-art"
-    artType="Special Art"
-    name="Advantage"
-    description="Roll with Advantage."
-    tags={["Buff", "Support", "Reroll"]}
-    cost={<Dycen />}
-    target="Self and 1 Ally"
-    range="Half Arena"
->
-
-Grant you and another ally 1 Stack of **Advantage** for the rest of the round.
-
-Whenever any <Dycen/> are rolled, for each stack of **Advantage**, you may roll a additional <Dycen/> and take the highest value.
-
-</ClassArtCard>
-
-<ClassArtCard
-    id="technical-art"
-    artType="Technical Art"
-    name="Dycen Lord"
-    description="Dycen rolling honed to perfection."
-    tags={["Passive", "Dycen", "Random"]}
->
-
-Passive: At the start of a combat node, gain a random <Dycen/> from the d20 [Dycen Loot Table](/rulebook/resources/tables/dycen). You retain this <Dycen/> in your collection for the current combat node only.
-
-Whenever you or another ally rolls the highest value on <Dycen/> (relative to the <Dycen/>, not the original dice), gain 1 **Fortune**. When you have 10 **Fortune**, replace the random <Dycen/> with a special <Dycen/> from the d10 [Special Dycen Loot Table](/rulebook/resources/tables/special-dycen) for the rest of the current combat node.
-
-</ClassArtCard>
-
-<ClassArtCard
-    id="heavy-art"
-    artType="Defensive Art"
-    name="Duel"
-    description="Why battle when you can duel?"
-    tags={["Trigger", "Attack", "Clash", "Dycen", "Random", "Limited"]}
-    cost={<><Dycen /><Dycen /></>}
-    target="1 Entity"
-    range="Half Arena"
-    trigger={<>Upon declaring a <strong>Clash</strong></>}
-    limit="Once per combat node"
->
-
-When you declare a Clash, you may spend <Dycen/><Dycen/> to declare a **Duel** instead. 
-
-You and the target will roll <Dycen/> to sum up to a target number of 21. You may use any <Dycen/> you have stored in your collection, and your target may use any <Dycen/> they have among their mechanics. Each side may hit to keep rolling <Dycen/>, or stand to lock in a value, until both sides have stood, or one side busts by rolling over a value of 21.
-
-If one side busts, the entirety of the damage is dealt. If both sides stand, the side with the sum will deal the difference in damage to the other side.
-
-</ClassArtCard>
+<JobClassArts arts={GAMBIT_CLASS.classArts} />
 
 <RulebookPageNavigation
-    nextLabel="Phoenix: Mythical Vitality"
-    nextHref="/rulebook/resources/job-classes/phoenix"
+    nextLabel={GAMBIT_CLASS.nextLabel}
+    nextHref={GAMBIT_CLASS.nextHref}
 />

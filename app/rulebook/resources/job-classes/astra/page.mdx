@@ -1,115 +1,26 @@
-Resources > Job Classes > **Astra**
+import { ASTRA_CLASS } from "@/util/job-classes/astra";
 
-<div className="h-8" aria-hidden="true" />
+<p className="mb-8">Resources &gt; Job Classes &gt; <strong>Astra</strong></p>
 
-# Astra
-<sub> The Shooting Star </sub>
+<div className="grid gap-6 sm:grid-cols-[minmax(0,1fr)_20rem] sm:items-center">
+    <div>
+        <h1>{ASTRA_CLASS.name}</h1>
+        <sub>{ASTRA_CLASS.subtitle}</sub>
+    </div>
+    <JobClassStats {...ASTRA_CLASS.stats} display="vitals" />
+</div>
 
-<TagList tags={["Melee", "Movement", "Flying"]} />
+<TagList tags={ASTRA_CLASS.tags} />
 
-In the heat of battle, you are the one that still dares to take flight. You are a star on the battlefield, your party's beacon of light. And when enemies dare look up at your brillance, you can hit them with a deadly **Astral Kick.**
+<JobClassIntroduction paragraphs={ASTRA_CLASS.introduction} />
 
-An Astra aims for true martial brilliance. With the help of Dycen augmentation, they train their wings and legs to perfection. Astras are known for their stellar drop kicks from on high that pierce through the thickest of enemy armour. With their enhanced flight and movement, they fly gracefully across the battlefield alongside their allies.
-
-## Stats
-
-<JobClassStats
-    hp={40}
-    mv={6}
-    roleplaySkill="Beacon"
-    roleplayDescription="You are the party's beacon of hope, whether you like it or not. Your Dycen augmentation lets your wings glow when in use. You can light the way, even when all seems dark. For it is the stars themselves that cut through the dark night sky."
-/>
+<JobClassStats {...ASTRA_CLASS.stats} display="roleplay-trait" />
 
 ## Class Arts
 
-<ClassArtCard
-    id="light-art"
-    artType="Light Art"
-    name="Vault"
-    description="Kick off a target to gain height."
-    tags={["Melee", "Attack", "Movement", "Flying"]}
-    cost={<Dycen />}
-    target="1 entity"
-    range="Melee 1"
->
-
-Attack an entity in **Melee 1** range, dealing <Dycen/>. 
-
-This may target an entity at 1 height level above or below. 
-
-You may **Ascend 1** or **Descend 1** for free.
-
-</ClassArtCard>
-
-<ClassArtCard
-    id="heavy-art"
-    artType="Heavy Art"
-    name="Astral Kick"
-    description="Unleash the power of a shooting star."
-    tags={["Ranged", "AoE", "Attack", "Movement", "Flying", "Limited"]}
-    cost={<><Dycen /><Dycen />, All <MV /></>}
-    target="1 Entity, Burst 1"
-    range="Half Arena, ignores height limits"
-    limit="Once per turn"
->
-
-Move into **Melee 1** range of the targeted entity and attack them in a **Burst 1** area for <Dycen/><Dycen/> + 1 for each <MV/> spent. 
-
-If you are at a higher height level than the target, deal +<Dycen/> to you and the target for every height level difference.
-
-</ClassArtCard>
-
-<ClassArtCard
-    id="special-art"
-    artType="Special Art"
-    name="Tailwind"
-    description="Your flight inspires others to action."
-    tags={["Ranged", "Buff", "Movement", "Limited"]}
-    cost={<><Dycen /><Dycen /></>}
-    target="Self and 2 Allies"
-    range="Half Arena"
->
-<span className="block text-center">**Limit**: Once per turn</span>
-
-You and 2 other allies you gain <Dycen/> additional <MV/>. 
-
-This does **not** count as a **Dodge** action.
-
-</ClassArtCard>
-
-<ClassArtCard
-    id="technical-art"
-    artType="Technical Art"
-    name="Stellar Flight"
-    description="Stars belong in the skies."
-    tags={["Passive", "Movement"]}
->
-
-Passive: -2 on any **Clash** rolls made at height level 0.
-
-At the start of every turn, gain +<MV/> equal to your current height level.
-
-</ClassArtCard>
-
-<ClassArtCard
-    id="defensive-art"
-    artType="Defensive Art"
-    name="Rescue"
-    description="Get you and someone else out of danger."
-    tags={["Trigger", "Dodge", "Movement", "Support"]}
-    cost={<Star />}
-    target="1 Ally"
-    range="Melee 2"
-    trigger={<>When you have taken the <strong>Dodge</strong> action, you are dodging and attack, and you are adjacent to an ally</>}
->
-
-When you are Dodging an enemy attack, you may share your <MV/> with a nearby ally. 
-
-That ally may Dodge as if they had used the **Dodge** action.
-
-</ClassArtCard>
+<JobClassArts arts={ASTRA_CLASS.classArts} />
 
 <RulebookPageNavigation
-    nextLabel="Gambit: The Dycen is Cast"
-    nextHref="/rulebook/resources/job-classes/gambit"
+    nextLabel={ASTRA_CLASS.nextLabel}
+    nextHref={ASTRA_CLASS.nextHref}
 />

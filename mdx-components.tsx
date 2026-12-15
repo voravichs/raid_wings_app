@@ -6,11 +6,12 @@ import { FaDiceD6, FaStarOfLife } from "react-icons/fa6";
 // Shared UI components
 import ContentCard from "@/components/ui/ContentCard";
 import GradientRule from "@/components/ui/GradientRule";
-import JobClassStats from "@/components/ui/JobClassStats";
+import JobClassStats from "@/util/job-classes/JobClassStats";
 import { LeftPictureCard, RightPictureCard } from "@/components/ui/PictureCard";
 import RulebookCallout from "@/components/ui/RulebookCallout";
 import RulebookPageNavigation from "@/components/ui/RulebookPageNavigation";
 import TagList from "@/components/ui/TagList";
+import { JobClassArts, JobClassIntroduction } from "@/util/job-classes/helpers";
 
 // Shared dice components
 import D6RollResult from "@/components/dice/D6RollResult";
@@ -20,7 +21,7 @@ import DiceContestComparison from "@/components/dice/DiceContestComparison";
 import UpgradeLootTable from "@/app/rulebook/resources/tables/_components/UpgradeLootTable";
 import DungeonGraphVisualizer from "@/app/rulebook/resources/generating-dungeons/_components/DungeonGraphVisualizer";
 import EventWeightTable from "@/app/rulebook/resources/generating-dungeons/_components/EventWeightTable";
-import ClassArtCard from "@/app/rulebook/resources/job-classes/_components/ClassArtCard";
+import ClassArtCard from "@/components/ui/ClassArtCard";
 
 function MdxFaDiceD6({
     className,
@@ -76,6 +77,8 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
         Star: MdxFaStar,
         RulebookPageNavigation,
         JobClassStats,
+        JobClassArts,
+        JobClassIntroduction,
         RulebookCallout,
         ContentCard,
         GradientRule,

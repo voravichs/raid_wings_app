@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import ExpandableClassArtCard from "@/components/ui/ExpandableClassArtCard";
 import ContentCard from "@/components/ui/ContentCard";
 import GradientRule from "@/components/ui/GradientRule";
 import TagList from "@/components/ui/TagList";
@@ -14,6 +15,7 @@ type ClassArtCardProps = Readonly<{
     range?: ReactNode;
     trigger?: ReactNode;
     limit?: ReactNode;
+    expandable?: boolean;
     children: ReactNode;
 }>;
 
@@ -28,21 +30,17 @@ export default function ClassArtCard({
     range,
     trigger,
     limit,
+    expandable = false,
     children,
 }: ClassArtCardProps) {
-    return (
-        <ContentCard>
-            <h4 id={id}>
-                {artType}: <span className="text-ink">{name}</span>
-            </h4>
-            <p className="mt-0">
-                <em>{description}</em>
-            </p>
-
-            <GradientRule />
-
-            <TagList tags={tags} />
-
+    const hasArtMetadata =
+        cost !== undefined ||
+        target !== undefined ||
+        range !== undefined ||
+        trigger !== undefined ||
+        limit !== undefined;
+    const artDetails = (
+        <>
             {(cost !== undefined || target !== undefined || range !== undefined) && (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                     {cost !== undefined && (
@@ -74,7 +72,39 @@ export default function ClassArtCard({
                 </span>
             )}
 
-            {children}
+            {hasArtMetadata ? <div className="mt-4">{children}</div> : children}
+        </>
+    );
+
+    if (expandable) {
+        return (
+            <ExpandableClassArtCard
+                id={id}
+                artType={artType}
+                name={name}
+                description={description}
+                tags={tags}
+            >
+                {artDetails}
+            </ExpandableClassArtCard>
+        );
+    }
+
+    return (
+        <ContentCard>
+            <h4 id={id}>
+                <span className="font-bold text-ink">{artType}:</span>{" "}
+                <span className="font-bold text-sky-dark">{name}</span>
+            </h4>
+            <p className="mt-0">
+                <em>{description}</em>
+            </p>
+
+            <GradientRule />
+
+            <TagList tags={tags} />
+
+            {artDetails}
         </ContentCard>
     );
 }

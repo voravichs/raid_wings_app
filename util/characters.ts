@@ -125,6 +125,28 @@ export type RoleplayTraits = {
     };
 };
 
+export function getRoleplayTraitTerms(traits: RoleplayTraits) {
+    const terms = [
+        traits.positiveAdjective,
+        traits.negativeAdjective,
+        traits.professionNoun,
+        traits.talentVerb,
+        traits.adverb,
+    ];
+
+    if (traits.roleplayerTrait) {
+        terms.push(
+            traits.roleplayerTrait.positiveAdjective,
+            traits.roleplayerTrait.positiveNoun,
+            traits.roleplayerTrait.actionVerb,
+            traits.roleplayerTrait.pluralNoun,
+            traits.roleplayerTrait.adverb,
+        );
+    }
+
+    return terms;
+}
+
 export type SavedCharacter = {
     id: string;
     createdAt: string;
@@ -135,6 +157,8 @@ export type SavedCharacter = {
     motivation: Motivation;
     jobClass: JobClass;
     roleplayTraits: RoleplayTraits;
+    currentHp?: number;
+    currentMv?: number;
 };
 
 const STORAGE_KEY = "raid-wings-characters";
@@ -221,6 +245,12 @@ function isSavedCharacter(value: unknown): value is SavedCharacter {
         typeof character.id === "string" &&
         typeof character.createdAt === "string" &&
         typeof character.name === "string" &&
+        (character.currentHp === undefined ||
+            (typeof character.currentHp === "number" &&
+                Number.isFinite(character.currentHp))) &&
+        (character.currentMv === undefined ||
+            (typeof character.currentMv === "number" &&
+                Number.isFinite(character.currentMv))) &&
         isOneOf(character.wingkin, WINGKIN_OPTIONS) &&
         isOneOf(character.motivation, MOTIVATION_OPTIONS) &&
         isOneOf(character.jobClass, JOB_CLASS_OPTIONS) &&
@@ -262,6 +292,12 @@ export function loadCharacters(): SavedCharacter[] {
 
 export function saveCharacter(character: SavedCharacter): SavedCharacter[] {
     const characters = [character, ...loadCharacters()];
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(characters));
+    return characters;
+}
+
+export function deleteCharacter(id: string): SavedCharacter[] {
+    const characters = loadCharacters().filter((character) => character.id !== id);
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(characters));
     return characters;
 }
