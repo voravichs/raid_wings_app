@@ -1,7 +1,7 @@
 import type { ComponentProps } from "react";
 import type { MDXComponents } from "mdx/types";
 import Image from "next/image";
-import { FaDiceD6 } from "react-icons/fa6";
+import { FaDiceD6, FaStarOfLife } from "react-icons/fa6";
 
 // Shared UI components
 import ContentCard from "@/components/ui/ContentCard";
@@ -20,6 +20,7 @@ import DiceContestComparison from "@/components/dice/DiceContestComparison";
 import UpgradeLootTable from "@/app/rulebook/resources/tables/_components/UpgradeLootTable";
 import DungeonGraphVisualizer from "@/app/rulebook/resources/generating-dungeons/_components/DungeonGraphVisualizer";
 import EventWeightTable from "@/app/rulebook/resources/generating-dungeons/_components/EventWeightTable";
+import ClassArtCard from "@/app/rulebook/resources/job-classes/_components/ClassArtCard";
 
 function MdxFaDiceD6({
     className,
@@ -50,14 +51,29 @@ function MdxMovementIcon({
     );
 }
 
+function MdxFaStar({
+    className,
+    ...props
+}: ComponentProps<typeof FaStarOfLife>) {
+    return (
+        <FaStarOfLife
+            {...props}
+            aria-hidden="true"
+            className={`inline-block align-[-0.125em] ${className ?? ""} size-5`}
+        />
+    );
+}
+
 export { MdxFaDiceD6 as Dycen };
 export { MdxMovementIcon as MV };
+export { MdxFaStar as Star };
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
     return {
         ...components,
         Dycen: MdxFaDiceD6,
         MV: MdxMovementIcon,
+        Star: MdxFaStar,
         RulebookPageNavigation,
         JobClassStats,
         RulebookCallout,
@@ -71,5 +87,6 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
         UpgradeLootTable,
         DungeonGraphVisualizer,
         EventWeightTable,
+        ClassArtCard,
     };
 }

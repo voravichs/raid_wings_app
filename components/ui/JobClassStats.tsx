@@ -1,10 +1,11 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 
 type JobClassStatsProps = {
     hp: number | string;
     mv: number | string;
     roleplaySkill: string;
-    roleplayDescription: string;
+    roleplayDescription: ReactNode;
 };
 
 export default function JobClassStats({
@@ -58,9 +59,9 @@ export default function JobClassStats({
                 <p className="font-serif text-2xl font-bold text-sky-dark">
                     {roleplaySkill}
                 </p>
-                <p className="mt-2 leading-7 text-ink/80">
+                <div className="mt-2 leading-7 text-ink/80">
                     {roleplayDescription}
-                </p>
+                </div>
             </article>
         </section>
     );

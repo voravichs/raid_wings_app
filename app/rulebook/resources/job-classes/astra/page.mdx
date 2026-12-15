@@ -5,106 +5,111 @@ Resources > Job Classes > **Astra**
 # Astra
 <sub> The Shooting Star </sub>
 
-In the heat of battle, you are the one that still dares to take flight. You are a star on the battlefield, your party's beacon of light. And when enemies dare look up at your brillance, you can hit them with a deadly **Drop Kick.**
+<TagList tags={["Melee", "Movement", "Flying"]} />
 
-An Astra aims for true martial brilliance. With the help of Dycen augmentation, they train their wings and legs to perfection. Astras are known for their stellar drop kicks from on high that pierce through the thickest of enemy armour. With their enhanced flight and movement, they can slip past enemy attacks and continue their assault.
+In the heat of battle, you are the one that still dares to take flight. You are a star on the battlefield, your party's beacon of light. And when enemies dare look up at your brillance, you can hit them with a deadly **Astral Kick.**
+
+An Astra aims for true martial brilliance. With the help of Dycen augmentation, they train their wings and legs to perfection. Astras are known for their stellar drop kicks from on high that pierce through the thickest of enemy armour. With their enhanced flight and movement, they fly gracefully across the battlefield alongside their allies.
 
 ## Stats
 
 <JobClassStats
-    hp={30}
+    hp={40}
     mv={6}
     roleplaySkill="Beacon"
-    roleplayDescription="You are the party's beacon of hope, whether you like it or not. Everyone else falls, you must continue flying. You must become the star that guides everyone home safely."
+    roleplayDescription="You are the party's beacon of hope, whether you like it or not. Your Dycen augmentation lets your wings glow when in use. You can light the way, even when all seems dark. For it is the stars themselves that cut through the dark night sky."
 />
 
 ## Class Arts
 
-<div className="h-8" aria-hidden="true" />
+<ClassArtCard
+    id="light-art"
+    artType="Light Art"
+    name="Vault"
+    description="Kick off a target to gain height."
+    tags={["Melee", "Attack", "Movement", "Flying"]}
+    cost={<Dycen />}
+    target="1 entity"
+    range="Melee 1"
+>
 
-<ContentCard>
+Attack an entity in **Melee 1** range, dealing <Dycen/>. 
 
-<h4 id="light-art">Light Art: <span className="text-ink">Vault</span></h4>
-<p className="mt-0">*Kick off an enemy to gain height*</p>
+This may target an entity at 1 height level above or below. 
 
-<GradientRule/>
+You may **Ascend 1** or **Descend 1** for free.
 
-<TagList tags={["Melee", "Attack", "Movement", "Flying", ]} />
+</ClassArtCard>
 
-<div className="grid grid-cols-3 gap-4">
-    <span className="block text-center">**Cost**: <Dycen/></span>
-    <span className="block text-center">**Target**: 1 Enemy</span>
-    <span className="block text-center">**Range**: Melee 2</span>
-</div>
+<ClassArtCard
+    id="heavy-art"
+    artType="Heavy Art"
+    name="Astral Kick"
+    description="Unleash the power of a shooting star."
+    tags={["Ranged", "AoE", "Attack", "Movement", "Flying", "Limited"]}
+    cost={<><Dycen /><Dycen />, All <MV /></>}
+    target="1 Entity, Burst 1"
+    range="Half Arena, ignores height limits"
+    limit="Once per turn"
+>
 
-Attack an enemy in melee range, dealing <Dycen/>. This may target an enemy at 1 height level above or below. You may **Ascend 1** or **Descend 1** for free.
+Move into **Melee 1** range of the targeted entity and attack them in a **Burst 1** area for <Dycen/><Dycen/> + 1 for each <MV/> spent. 
 
-</ContentCard>
+If you are at a higher height level than the target, deal +<Dycen/> to you and the target for every height level difference.
 
-<div className="h-8" aria-hidden="true" />
+</ClassArtCard>
 
-<ContentCard>
+<ClassArtCard
+    id="special-art"
+    artType="Special Art"
+    name="Tailwind"
+    description="Your flight inspires others to action."
+    tags={["Ranged", "Buff", "Movement", "Limited"]}
+    cost={<><Dycen /><Dycen /></>}
+    target="Self and 2 Allies"
+    range="Half Arena"
+>
+<span className="block text-center">**Limit**: Once per turn</span>
 
-<h4 id="heavy-art">Heavy Art: <span className="text-ink">Art Name</span></h4>
-<p className="mt-0">*Add a short art tagline.*</p>
+You and 2 other allies you gain <Dycen/> additional <MV/>. 
 
-<GradientRule/>
+This does **not** count as a **Dodge** action.
 
-<TagList tags={["Add", "Tags"]} />
+</ClassArtCard>
 
-<div className="grid grid-cols-3 gap-4">
-    <span className="block text-center">**Cost**: TBD</span>
-    <span className="block text-center">**Target**: TBD</span>
-    <span className="block text-center">**Range**: TBD</span>
-</div>
+<ClassArtCard
+    id="technical-art"
+    artType="Technical Art"
+    name="Stellar Flight"
+    description="Stars belong in the skies."
+    tags={["Passive", "Movement"]}
+>
 
-Add the art description and effects here.
+Passive: -2 on any **Clash** rolls made at height level 0.
 
-</ContentCard>
+At the start of every turn, gain +<MV/> equal to your current height level.
 
-<div className="h-8" aria-hidden="true" />
+</ClassArtCard>
 
-<ContentCard>
+<ClassArtCard
+    id="defensive-art"
+    artType="Defensive Art"
+    name="Rescue"
+    description="Get you and someone else out of danger."
+    tags={["Trigger", "Dodge", "Movement", "Support"]}
+    cost={<Star />}
+    target="1 Ally"
+    range="Melee 2"
+    trigger={<>When you have taken the <strong>Dodge</strong> action, you are dodging and attack, and you are adjacent to an ally</>}
+>
 
-<h4 id="technical-art">Technical Art: <span className="text-ink">Art Name</span></h4>
-<p className="mt-0">*Add a short art tagline.*</p>
+When you are Dodging an enemy attack, you may share your <MV/> with a nearby ally. 
 
-<GradientRule/>
+That ally may Dodge as if they had used the **Dodge** action.
 
-<TagList tags={["Add", "Tags"]} />
-
-<div className="grid grid-cols-3 gap-4">
-    <span className="block text-center">**Cost**: TBD</span>
-    <span className="block text-center">**Target**: TBD</span>
-    <span className="block text-center">**Range**: TBD</span>
-</div>
-
-Add the art description and effects here.
-
-</ContentCard>
-
-<div className="h-8" aria-hidden="true" />
-
-<ContentCard>
-
-<h4 id="defensive-art">Defensive Art: <span className="text-ink">Art Name</span></h4>
-<p className="mt-0">*Add a short art tagline.*</p>
-
-<GradientRule/>
-
-<TagList tags={["Add", "Tags"]} />
-
-<div className="grid grid-cols-3 gap-4">
-    <span className="block text-center">**Cost**: TBD</span>
-    <span className="block text-center">**Target**: TBD</span>
-    <span className="block text-center">**Range**: TBD</span>
-</div>
-
-Add the art description and effects here.
-
-</ContentCard>
+</ClassArtCard>
 
 <RulebookPageNavigation
-    nextLabel="Gambit"
+    nextLabel="Gambit: The Dycen is Cast"
     nextHref="/rulebook/resources/job-classes/gambit"
 />

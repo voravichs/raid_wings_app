@@ -17,6 +17,7 @@ export const rulebookChapters = [
                 label: "Combat Nodes",
                 href: "/rulebook/rules/combat-nodes",
                 children: [
+                    { label: "Combat Map", href: "/rulebook/rules/combat-nodes/combat-map" },
                     { label: "Player Actions", href: "/rulebook/rules/combat-nodes/player" },
                     { label: "Round Types", href: "/rulebook/rules/combat-nodes/rounds" },
                     { label: "Telegraphs", href: "/rulebook/rules/combat-nodes/telegraph" },

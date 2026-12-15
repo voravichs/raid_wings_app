@@ -4,106 +4,123 @@ Resources > Job Classes > **Warden**
 
 # Warden
 
-<sub>Lorem Ipsum</sub>
+<sub>Wings to Shield the Flock</sub>
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent vitae eros eget tellus tristique bibendum.
+<TagList tags={["Defensive", "Clash", "Trigger"]} />
+
+Your will is iron and your resolve is absolute. You are the shield that protects your party from harm. Dycen augmentation has steeled your body against any attacks bosses throw at you. You are ready to clash the whole world. When all seems dire, your flock may roost easy under your **Bastion Wings**.
+
+Wardens are seasoned bodyguards and duelists. They face danger head-on with Dycen-augemented wings that act as powerful barriers. They are fiercly loyal to their parties, and rush to protect the weak at all costs.
 
 ## Stats
 
 <JobClassStats
-    hp="Lorem Ipsum"
-    mv="Lorem Ipsum"
-    roleplaySkill="Lorem Ipsum"
-    roleplayDescription="Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+    hp={50}
+    mv={4}
+    roleplaySkill="Defensive Demeanor"
+    roleplayDescription="Your protectiveness bleeds into the way your act. You are adept at retaliating at those who speak or act hostile towards those you are loyal to, whether it's making a snarky comeback or taunting them into honorable duels."
 />
 
 ## Class Arts
 
-<div className="h-8" aria-hidden="true" />
+<ClassArtCard
+    id="light-art"
+    artType="Light Art"
+    name="Wingshield Swipe"
+    description="You defend as naturally as you attack."
+    tags={["Melee", "Attack", "Clash"]}
+    cost={<Dycen />}
+    target="1 Entity"
+    range="Melee 1"
+>
+
+Attack an entity in range, dealing <Dycen/>. 
+
+Your next Clash gains 1 <Dycen/>.
+
+</ClassArtCard>
+
+<ClassArtCard
+    id="heavy-art"
+    artType="Heavy Art"
+    name="Wing Stance"
+    description="Calmly assume a stance to react against attacks."
+    tags={["Trigger", "Attack", "Clash"]}
+    cost={<><Dycen /><Dycen /></>}
+    target="Self"
+    range="Self"
+>
+
+Gain the following 2 **Trigger** abilities for the rest of the round:
 
 <ContentCard>
+**Trigger**: An entity moves away from you
 
-<h4 id="light-art">Light Art: <span className="text-ink">Lorem Ipsum</span></h4>
-<p className="mt-0">*Lorem ipsum dolor sit amet.*</p>
-
-<GradientRule/>
-
-<TagList tags={["Lorem", "Ipsum"]} />
-
-<div className="grid grid-cols-3 gap-4">
-    <span className="block text-center">**Cost**: Lorem Ipsum</span>
-    <span className="block text-center">**Target**: Lorem Ipsum</span>
-    <span className="block text-center">**Range**: Lorem Ipsum</span>
-</div>
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-
+Move within **Melee 1** of the entity's new location and attack for <Dycen/><Dycen/>.
 </ContentCard>
-
-<div className="h-8" aria-hidden="true" />
 
 <ContentCard>
+**Trigger**: An entity moves into Melee 1 range and attacks
 
-<h4 id="heavy-art">Heavy Art: <span className="text-ink">Lorem Ipsum</span></h4>
-<p className="mt-0">*Lorem ipsum dolor sit amet.*</p>
-
-<GradientRule/>
-
-<TagList tags={["Lorem", "Ipsum"]} />
-
-<div className="grid grid-cols-3 gap-4">
-    <span className="block text-center">**Cost**: Lorem Ipsum</span>
-    <span className="block text-center">**Target**: Lorem Ipsum</span>
-    <span className="block text-center">**Range**: Lorem Ipsum</span>
-</div>
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-
+Clash against the attack with <Dycen/><Dycen/><Dycen/>.
 </ContentCard>
 
-<div className="h-8" aria-hidden="true" />
+</ClassArtCard>
 
-<ContentCard>
+<ClassArtCard
+    id="special-art"
+    artType="Special Art"
+    name="Interception"
+    description="A steadfast protector is always there to safeguard the weak."
+    tags={["Defensive", "Support", "Clash", "Trigger"]}
+    cost={<Dycen />}
+    target="1 Ally"
+    range="Half Arena"
+    trigger={<>When an ally declares a <strong>Clash</strong></>}
+>
 
-<h4 id="technical-art">Technical Art: <span className="text-ink">Lorem Ipsum</span></h4>
-<p className="mt-0">*Lorem ipsum dolor sit amet.*</p>
+Rush to a Clashing ally's side to protect them. Add your **Clash** roll to the ally's clash roll. 
 
-<GradientRule/>
+If the ally would take damage as a result of the **Clash**, you may choose to take it instead.
 
-<TagList tags={["Lorem", "Ipsum"]} />
+This **Clash** may trigger **Technical Art: Passage of Wings.**
 
-<div className="grid grid-cols-3 gap-4">
-    <span className="block text-center">**Cost**: Lorem Ipsum</span>
-    <span className="block text-center">**Target**: Lorem Ipsum</span>
-    <span className="block text-center">**Range**: Lorem Ipsum</span>
-</div>
+</ClassArtCard>
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+<ClassArtCard
+    id="technical-art"
+    artType="Technical Art"
+    name="Passage of Wings"
+    description="Wardens are masters in one-on-one duels."
+    tags={["Clash", "Attack", "Trigger"]}
+    trigger={<>When you <strong>Clash</strong> an attack to 0 damage</>}
+>
 
-</ContentCard>
+If you **Clash** an attack to 0 damage, deal <Dycen/> damage to the clashed target. 
 
-<div className="h-8" aria-hidden="true" />
+</ClassArtCard>
 
-<ContentCard>
+<ClassArtCard
+    id="defensive-art"
+    artType="Defensive Art"
+    name="Bastion Wings"
+    description="Stay behind me, my wings will keep you safe."
+    tags={["Defensive", "Field", "Clash", "Support", "Limited"]}
+    cost={<><Dycen /><Dycen /><Dycen /></>}
+    target="Self, Field"
+    range="Field, Cone 90/3"
+    limit="Once per dungeon"
+>
 
-<h4 id="defensive-art">Defensive Art: <span className="text-ink">Lorem Ipsum</span></h4>
-<p className="mt-0">*Lorem ipsum dolor sit amet.*</p>
+Spread your wings wide and emit a 90 degree, 3 <MV/> conal **Field** behind you.
 
-<GradientRule/>
+You **Clash** all attacks this round with <Dycen/><Dycen/><Dycen/><Dycen/><Dycen/><Dycen/>. 
 
-<TagList tags={["Lorem", "Ipsum"]} />
+Allies standing in the **Field** behind you **Clash** all attacks with <Dycen/><Dycen/><Dycen/>.
 
-<div className="grid grid-cols-3 gap-4">
-    <span className="block text-center">**Cost**: Lorem Ipsum</span>
-    <span className="block text-center">**Target**: Lorem Ipsum</span>
-    <span className="block text-center">**Range**: Lorem Ipsum</span>
-</div>
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-
-</ContentCard>
+</ClassArtCard>
 
 <RulebookPageNavigation
-    nextLabel="Zephyr"
+    nextLabel="Zephyr: Eye of the Storm"
     nextHref="/rulebook/resources/job-classes/zephyr"
 />

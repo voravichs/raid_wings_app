@@ -7,24 +7,25 @@ import { FaBluesky } from "react-icons/fa6";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 import { navItems } from "@/util/navitems";
+import Tooltip from "@/components/ui/Tooltip";
 
 export default function MiniHeader() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const reduceMotion = useReducedMotion();
 
     return (
-        <header>
+        <header className="sticky top-0 z-50 bg-sky-dark/80 backdrop-blur-sm">
             <div className="grid grid-cols-12">
                 {/* Logo */}
                 <div className="col-span-10 sm:col-span-8 xl:col-span-3 px-8 py-2">
                     <Link href="/">
                         <Image 
-                            src="/icons/raidwingsicon_blue.svg"
+                            src="/icons/raidwingsicon_white.svg"
                             loading="eager" 
                             alt="Logo" 
                             width={160} 
                             height={58.133331}
-                            className="h-16 w-auto mx-auto"
+                            className="h-12 w-auto mx-auto"
                         />
                     </Link>
                 </div>
@@ -33,25 +34,27 @@ export default function MiniHeader() {
                 <div className="hidden sm:block xl:hidden col-span-4 xl:col-span-3">
                     <div className="flex h-full justify-center sm:justify-end gap-8 sm:gap-16 sm:px-16">
                         <button className="col-span-1 flex">
-                            <FiMail className="cursor-pointer my-auto mx-auto size-6 sm:size-8 text-sky hover:text-sky-dark hover:scale-110 transition-all" />
+                            <FiMail className="cursor-pointer my-auto mx-auto size-6 sm:size-8 text-ink transition-all" />
                         </button>
                         <button className="col-span-1 flex cursor-pointer">
-                            <FaBluesky className="cursor-pointer my-auto mx-auto size-6 sm:size-8 text-sky hover:text-sky-dark hover:scale-110 transition-all" />
+                            <FaBluesky className="cursor-pointer my-auto mx-auto size-6 sm:size-8 text-ink transition-all" />
                         </button>
                     </div>
                 </div> 
                 
                 {/* Tablet/Desktop Navigation */}
                 <div className="hidden sm:block sm:col-span-12 xl:col-span-6 py-2">
-                    <nav aria-label="Primary navigation" className="grid h-full w-full grid-cols-4 items-center">
-                        {navItems.map(({ label, href }) => (
-                            <Link
-                                key={href}
-                                href={href}
-                                className="flex h-full w-full items-center justify-center rounded-md px-3 py-2 text-center font-semibold text-ink hover:bg-sky-dark/10 hover:text-sky-dark transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky"
-                            >
-                                {label}
-                            </Link>
+                    <nav aria-label="Primary navigation" className="grid h-full w-full grid-cols-5 items-center">
+                        {navItems.map(({ label, href, icon: Icon }) => (
+                            <Tooltip key={href} content={label} className="h-full w-full items-center justify-center">
+                                <Link
+                                    href={href}
+                                    aria-label={label}
+                                    className="flex h-full w-full items-center justify-center rounded-md px-3 py-2 text-ink transition-colors duration-150 hover:bg-sky-dark/50 focus-visible:bg-paper/20 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky"
+                                >
+                                    <Icon className="size-8 shrink-0" aria-hidden="true" />
+                                </Link>
+                            </Tooltip>
                         ))}
                     </nav>
                 </div>
@@ -60,7 +63,7 @@ export default function MiniHeader() {
                 <div className="col-span-2 flex sm:hidden">
                     <button
                         type="button"
-                        className="my-auto mx-auto text-sky"
+                        className="my-auto mx-auto text-ink"
                         aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
                         aria-expanded={isMenuOpen}
                         aria-controls="mobile-navigation"
@@ -87,10 +90,10 @@ export default function MiniHeader() {
                 <div className="hidden xl:block col-span-4 xl:col-span-3">
                     <div className="flex h-full justify-center sm:justify-end gap-8 sm:gap-16 sm:px-16">
                         <button className="col-span-1 flex">
-                            <FiMail className="cursor-pointer my-auto mx-auto size-6 sm:size-8 text-sky hover:text-sky-dark hover:scale-110 transition-all" />
+                            <FiMail className="cursor-pointer my-auto mx-auto size-6 sm:size-8 text-ink transition-all" />
                         </button>
                         <button className="col-span-1 flex cursor-pointer">
-                            <FaBluesky className="cursor-pointer my-auto mx-auto size-6 sm:size-8 text-sky hover:text-sky-dark hover:scale-110 transition-all" />
+                            <FaBluesky className="cursor-pointer my-auto mx-auto size-6 sm:size-8 text-ink transition-all" />
                         </button>
                     </div>
                 </div> 
@@ -109,12 +112,13 @@ export default function MiniHeader() {
                             >
                                 <nav aria-label="Primary navigation" className="col-span-4 font-serif">
                                     <div className="flex flex-col px-8 py-4 gap-4">
-                                        {navItems.map(({ label, href }) => (
+                                        {navItems.map(({ label, href, icon: Icon }) => (
                                             <Link
                                                 key={href}
                                                 href={href}
-                                                className="text-xl text-white transition-transform duration-200 ease-out hover:translate-x-2 hover:text-blue-200 focus-visible:translate-x-2 border-b border-ink/10 pb-2"
+                                                className="flex items-center gap-3 text-xl text-white transition-transform duration-200 ease-out hover:translate-x-2 hover:text-blue-200 focus-visible:translate-x-2 border-b border-ink/10 pb-2"
                                             >
+                                                <Icon className="size-6 shrink-0" aria-hidden="true" />
                                                 {label}
                                             </Link>
                                         ))}

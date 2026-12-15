@@ -19,20 +19,22 @@ function PictureCard({
                 imageOnRight ? "sm:flex-row-reverse" : ""
             }`}
         >
-            <div className="relative min-h-48 w-full shrink-0 bg-sky-dark/10 sm:aspect-square sm:w-1/3">
+            <div className="relative h-40 w-full shrink-0 sm:aspect-square sm:h-auto sm:w-1/4">
                 {imageSrc ? (
                     <Image
                         src={imageSrc}
                         alt={imageAlt}
                         fill
-                        sizes="(min-width: 640px) 33vw, 100vw"
+                        unoptimized
+                        sizes="(min-width: 640px) 25vw, 100vw"
                         className="object-cover"
+                        style={{ imageRendering: "pixelated" }}
                     />
                 ) : (
                     <div
                         role="img"
                         aria-label={`${imageAlt} placeholder`}
-                        className="flex min-h-48 items-center justify-center text-sm text-ink/60"
+                        className="flex h-full min-h-40 items-center justify-center text-sm text-ink/60"
                     >
                         Image placeholder
                     </div>

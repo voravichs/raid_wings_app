@@ -25,7 +25,7 @@ export default function OnThisPage({
 
     return (
         <aside className="hidden xl:block">
-            <nav aria-label="On this page" className="sticky top-8 px-6">
+            <nav aria-label="On this page" className="sticky top-24 px-6">
                 <h2 className="mb-4 text-xs font-bold uppercase tracking-wider text-ink/60">
                     On this page
                 </h2>

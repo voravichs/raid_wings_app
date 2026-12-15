@@ -95,12 +95,13 @@ export default function MobileHeader({ isSuperWide }: MobileHeaderProps) {
                                     >
                                         <nav aria-label="Primary navigation" className="col-span-4 font-serif">
                                             <div className="flex flex-col px-8 py-4 gap-4">
-                                                {navItems.map(({ label, href }) => (
+                                                {navItems.map(({ label, href, icon: Icon }) => (
                                                     <Link
                                                         key={href}
                                                         href={href}
-                                                        className="text-3xl text-white transition-transform duration-200 ease-out hover:translate-x-2 hover:text-blue-200 focus-visible:translate-x-2"
+                                                        className="flex items-center gap-3 text-3xl text-white transition-transform duration-200 ease-out hover:translate-x-2 hover:text-blue-200 focus-visible:translate-x-2"
                                                     >
+                                                        <Icon className="size-7 shrink-0" aria-hidden="true" />
                                                         {label}
                                                     </Link>
                                                 ))}

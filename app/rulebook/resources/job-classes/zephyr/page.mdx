@@ -4,104 +4,113 @@ Resources > Job Classes > **Zephyr**
 
 # Zephyr
 
-<sub>Lorem Ipsum</sub>
+<sub>Eye of the Storm</sub>
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent vitae eros eget tellus tristique bibendum.
+<TagList tags={["Field", "Gain", "Spend"]} />
+
+In the midst of a fight, you're always searching a pocket of calm. A place where no enemies or even allies can disturb your train of thought. Your Dycen augmentation focuses your mind, so that you may control the winds themselves swirling around you. Once you've found true peace, and settled in the **Storm's Eye**, you can finally unleash a **Hurricane** on the battlefield.
+
+Zephyrs seek both peace and destruction within battle. Their minds are honed to pick up and control small wind currents using deliberate motions of their wings. These winds can be pockets of calm for them and allies, or wreak havoc as tempests for their enemies. 
 
 ## Stats
 
 <JobClassStats
-    hp="Lorem Ipsum"
-    mv="Lorem Ipsum"
-    roleplaySkill="Lorem Ipsum"
-    roleplayDescription="Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+    hp={35}
+    mv={5}
+    roleplaySkill="Fickle Breeze"
+    roleplayDescription="You are a calming presence to those around you. Where others may panic and worry, you find comfort. For the winds themselves are fickle, so too do you embrace that both peace and strife don't last forever."
 />
 
 ## Class Arts
 
-<div className="h-8" aria-hidden="true" />
+<ClassArtCard
+    id="light-art"
+    artType="Light Art"
+    name="Burst of Wind"
+    description="Blow them away with a gust."
+    tags={["Attack", "Forced Movement", "Gain"]}
+    cost={<Dycen />}
+    target="1 Entity"
+    range="Full Arena"
+>
 
-<ContentCard>
+Attack an entity in range, dealing <Dycen/>. 
 
-<h4 id="light-art">Light Art: <span className="text-ink">Lorem Ipsum</span></h4>
-<p className="mt-0">*Lorem ipsum dolor sit amet.*</p>
+**Force Move** the entity 1 <MV/> away from you.
 
-<GradientRule/>
+If performed within a **Storm's Eye** **Field**, gain 1 **Calm**.
 
-<TagList tags={["Lorem", "Ipsum"]} />
+</ClassArtCard>
 
-<div className="grid grid-cols-3 gap-4">
-    <span className="block text-center">**Cost**: Lorem Ipsum</span>
-    <span className="block text-center">**Target**: Lorem Ipsum</span>
-    <span className="block text-center">**Range**: Lorem Ipsum</span>
-</div>
+<ClassArtCard
+    id="heavy-art"
+    artType="Heavy Art"
+    name="Hurricane"
+    description="Unleash all that pressure within you into a vertiable storm."
+    tags={["Atack", "AoE", "Spend"]}
+    cost={<><Dycen /><Dycen /><Dycen /> and 4 <strong>Calm</strong></>}
+    target="1 Entity, Line 1/12"
+    range="Full Arena"
+>
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+Fire a devastating burst of wind at the target, dealing <Dycen/><Dycen/><Dycen/><Dycen/><Dycen/><Dycen/>.
 
-</ContentCard>
+You may spend additional **Calm** beyond the original cost, for every 2 **Calm** spent, add 1 <Dycen/>,
 
-<div className="h-8" aria-hidden="true" />
+</ClassArtCard>
 
-<ContentCard>
+<ClassArtCard
+    id="special-art"
+    artType="Special Art"
+    name="Updraft"
+    description="Your storm lifts up your allies."
+    tags={["Passive", "Support", "Movement", "Gain"]}
+>
 
-<h4 id="heavy-art">Heavy Art: <span className="text-ink">Lorem Ipsum</span></h4>
-<p className="mt-0">*Lorem ipsum dolor sit amet.*</p>
+When your allies stand in the **Storm's Eye** **Field**, they may **Ascend 1** and **Descend 1** for free. 
 
-<GradientRule/>
+Whenever this effect occurs, gain 2 **Calm**, once per round.
 
-<TagList tags={["Lorem", "Ipsum"]} />
+</ClassArtCard>
 
-<div className="grid grid-cols-3 gap-4">
-    <span className="block text-center">**Cost**: Lorem Ipsum</span>
-    <span className="block text-center">**Target**: Lorem Ipsum</span>
-    <span className="block text-center">**Range**: Lorem Ipsum</span>
-</div>
+<ClassArtCard
+    id="technical-art"
+    artType="Technical Art"
+    name="Storm's Eye"
+    description="A safe space you'd rather not leave."
+    tags={["Field", "Buff", "Gain"]}
+    cost={<Dycen />}
+    target="Self, Field"
+    range="Field, Burst 1"
+>
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+Create a Burst 1 **Field** at your current location and height level. This **Field** persists between rounds. If you use this action again, the existing **Field** is removed and moved to your new location.
 
-</ContentCard>
+When you start your turn in this field, gain 1 <Dycen/> and 1 **Calm**.
 
-<div className="h-8" aria-hidden="true" />
+If you end your turn with <MV/><MV/><MV/><MV/><MV/> or more, gain 2 **Calm**.
 
-<ContentCard>
+</ClassArtCard>
 
-<h4 id="technical-art">Technical Art: <span className="text-ink">Lorem Ipsum</span></h4>
-<p className="mt-0">*Lorem ipsum dolor sit amet.*</p>
+<ClassArtCard
+    id="defensive-art"
+    artType="Defensive Art"
+    name="Storm Roost"
+    description="Return to stormy nest."
+    tags={["Trigger", "Dodge", "Movement"]}
+    cost={<><MV /><MV /><MV /><MV /><MV /></>}
+    target="Self"
+    range="Self"
+    trigger={<>When you have taken the <strong>Dodge</strong> action, and you are dodging an attack</>}
+>
 
-<GradientRule/>
+When you are Dodging an enemy attack, you may return to an existing **Storm's Eye** **Field**. 
 
-<TagList tags={["Lorem", "Ipsum"]} />
+You may move into any space occupied by the Burst 1 area of the **Field**.
 
-<div className="grid grid-cols-3 gap-4">
-    <span className="block text-center">**Cost**: Lorem Ipsum</span>
-    <span className="block text-center">**Target**: Lorem Ipsum</span>
-    <span className="block text-center">**Range**: Lorem Ipsum</span>
-</div>
+Gain 1 **Calm**.
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-
-</ContentCard>
-
-<div className="h-8" aria-hidden="true" />
-
-<ContentCard>
-
-<h4 id="defensive-art">Defensive Art: <span className="text-ink">Lorem Ipsum</span></h4>
-<p className="mt-0">*Lorem ipsum dolor sit amet.*</p>
-
-<GradientRule/>
-
-<TagList tags={["Lorem", "Ipsum"]} />
-
-<div className="grid grid-cols-3 gap-4">
-    <span className="block text-center">**Cost**: Lorem Ipsum</span>
-    <span className="block text-center">**Target**: Lorem Ipsum</span>
-    <span className="block text-center">**Range**: Lorem Ipsum</span>
-</div>
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-
-</ContentCard>
+</ClassArtCard>
 
 <RulebookPageNavigation
     nextLabel="Generating Dungeons"
