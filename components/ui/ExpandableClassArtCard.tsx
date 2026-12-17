@@ -35,7 +35,7 @@ export default function ExpandableClassArtCard({
     }
 
     return (
-        <ContentCard className="mt-0">
+        <ContentCard className="mt-0 min-h-[235px]">
             <div
                 role="button"
                 tabIndex={0}

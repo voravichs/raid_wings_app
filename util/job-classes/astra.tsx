@@ -22,7 +22,6 @@ export const ASTRA_CLASS: JobClassData = {
     stats: {
         hp: 40,
         mv: 6,
-        roleplayTrait: "Etoile",
         roleplayTraitTerms: ["Star", "Inspire", "Light the Way", "Earhtly Attachments"],
         roleplayTraitDescription: highlightBracketedTerms(
             "You are a [Star]. You [Inspire] others and your wings [Light the Way]. Just don't forget your [Earhtly Attachments] while you're flying.",

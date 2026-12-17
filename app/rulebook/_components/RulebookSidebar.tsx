@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { rulebookChapters as chapters } from "@/util/rulebookChapters";
+import { rulebookChapters as chapters } from "@/util/rulebook/rulebookChapters";
 import ChapterDropdown from "./ChapterDropdown";
 import GradientRule from "@/components/ui/GradientRule";
 

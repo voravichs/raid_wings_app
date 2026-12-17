@@ -66,20 +66,15 @@ export default function JobClassSelection({ value, onChange }: JobClassSelection
                                         focused ? "font-serif text-3xl sm:text-4xl" : undefined
                                     }
                                     subtitle={option.subtitle}
-                                    description={
-                                        focused && selectedClass ? (
-                                            <div className="space-y-2 text-ink/80">
-                                                <JobClassIntroduction
-                                                    paragraphs={selectedClass.introduction}
-                                                />
-                                            </div>
-                                        ) : (
-                                            option.description
-                                        )
-                                    }
+                                    description={option.description}
                                     action={
                                         focused && selectedClass ? (
                                             <>
+                                                <div className="mb-4 space-y-2 text-ink/80">
+                                                    <JobClassIntroduction
+                                                        paragraphs={selectedClass.introduction}
+                                                    />
+                                                </div>
                                                 <JobClassStats
                                                     {...selectedClass.stats}
                                                     compact

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import MiniHeader from "@/components/ui/MiniHeader";
-import { rulebookMdxStyles } from "@/util/rulebookMdxStyles";
+import { rulebookMdxStyles } from "@/util/rulebook/rulebookMdxStyles";
 import RulebookSidebar from "./_components/RulebookSidebar";
 import RulebookOnThisPage from "./_components/RulebookOnThisPage";
 

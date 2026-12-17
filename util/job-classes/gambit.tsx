@@ -24,7 +24,6 @@ export const GAMBIT_CLASS: JobClassData = {
     stats: {
         hp: 40,
         mv: 5,
-        roleplayTrait: "Fortune/Misfortune",
         roleplayTraitTerms: ["Fortunate", "Misfortunate", "Just Happen", "Exploit"],
         roleplayTraitDescription: highlightBracketedTerms(
             "You are [Fortunate] and [Misfortunate]. Lucky and unlucky events [Just Happen] around you, and you're game to [Exploit] that luck.",

@@ -48,7 +48,7 @@
   :root[data-theme-ready="true"] body,
   :root[data-theme-ready="true"] body * {
     transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
-    transition-duration: 500ms;
+    transition-duration: 150ms;
     transition-timing-function: ease-in-out;
   }
 

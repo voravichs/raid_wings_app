@@ -22,7 +22,6 @@ export type JobClassData = {
     stats: {
         hp: number;
         mv: number;
-        roleplayTrait: string;
         roleplayTraitDescription: ReactNode;
         roleplayTraitTerms: readonly string[];
     };

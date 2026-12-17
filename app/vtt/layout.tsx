@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import MiniHeader from "@/components/ui/MiniHeader";
-import { rulebookMdxStyles } from "@/util/rulebookMdxStyles";
+import { rulebookMdxStyles } from "@/util/rulebook/rulebookMdxStyles";
 
 export const metadata: Metadata = {
     title: "Rulebook | Raid Wings",

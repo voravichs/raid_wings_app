@@ -24,7 +24,6 @@ export const PHOENIX_CLASS: JobClassData = {
     stats: {
         hp: 30,
         mv: 5,
-        roleplayTrait: "Burning Heart",
         roleplayTraitTerms: ["Passionate", "On Fire", "Recklessness", "Not Today"],
         roleplayTraitDescription: highlightBracketedTerms(
             "You are [Passionate] and [On Fire], literally. Your [Recklessness] might get you killed one day, but [Not Today].",

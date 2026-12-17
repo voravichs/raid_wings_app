@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import OnThisPage from "./OnThisPage";
-import { rulebookPageHeadings } from "@/util/rulebookPageHeadings";
+import { rulebookPageHeadings } from "@/util/rulebook/rulebookPageHeadings";
 
 export default function RulebookOnThisPage() {
     const pathname = usePathname();

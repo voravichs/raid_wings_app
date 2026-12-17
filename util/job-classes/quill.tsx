@@ -23,7 +23,6 @@ export const QUILL_CLASS: JobClassData = {
     stats: {
         hp: 40,
         mv: 5,
-        roleplayTrait: "Smarty Pants",
         roleplayTraitTerms: ["Intellectual", "Creative", "Snob", "Dungeon Lore"],
         roleplayTraitDescription: (
             <>

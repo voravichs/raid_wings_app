@@ -23,7 +23,6 @@ export const ZEPHYR_CLASS: JobClassData = {
     stats: {
         hp: 35,
         mv: 5,
-        roleplayTrait: "Comfort Zone",
         roleplayTraitTerms: ["Comfort Zone", "Calm", "Focused", "Stationary"],
         roleplayTraitDescription: highlightBracketedTerms(
             "Staying inside the [Comfort Zone] that is your Storm's Eye helps you be [Calm] and [Focused]. However, being too [Stationary] in life isn't always the best idea.",

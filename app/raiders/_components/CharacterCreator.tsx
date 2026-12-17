@@ -17,16 +17,34 @@ import {
     type WingkinVariation,
     getWingkinVariations,
 } from "@/util/characters";
+import { createNormalD6 } from "@/util/dycen";
 import { JOB_CLASS_DATA } from "@/util/job-classes/registry";
-import CharacterNameField from "./character-creation/CharacterNameField";
+import CharacterNameField, {
+    MAX_CHARACTER_NAME_LENGTH,
+} from "./character-creation/CharacterNameField";
 import JobClassSelection from "./character-creation/JobClassSelection";
 import MotivationSelection from "./character-creation/MotivationSelection";
-import RoleplayTraitsFields from "./character-creation/RoleplayTraitsFields";
+import RoleplayTraitsFields, {
+    type RoleplayTraitValues,
+} from "./character-creation/RoleplayTraitsFields";
 import WingkinSelection from "./character-creation/WingkinSelection";
 
 function readField(formData: FormData, name: string) {
     return String(formData.get(name) ?? "").trim();
 }
+
+const EMPTY_ROLEPLAY_TRAIT_VALUES: RoleplayTraitValues = {
+    positiveAdjective: "",
+    negativeAdjective: "",
+    professionNoun: "",
+    talentVerb: "",
+    adverb: "",
+    roleplayerPositiveAdjective: "",
+    roleplayerPositiveNoun: "",
+    roleplayerActionVerb: "",
+    roleplayerPluralNoun: "",
+    roleplayerAdverb: "",
+};
 
 export default function CharacterCreator() {
     const router = useRouter();
@@ -37,6 +55,8 @@ export default function CharacterCreator() {
     const [portraitColor, setPortraitColor] = useState<number | null>(null);
     const [motivation, setMotivation] = useState<Motivation | "">("");
     const [jobClass, setJobClass] = useState<JobClass | "">("");
+    const [roleplayTraitValues, setRoleplayTraitValues] =
+        useState<RoleplayTraitValues>(EMPTY_ROLEPLAY_TRAIT_VALUES);
     const [saveError, setSaveError] = useState<string | null>(null);
     const [wingkinSelectionKey, setWingkinSelectionKey] = useState(0);
     const [characterToConfirm, setCharacterToConfirm] = useState<SavedCharacter | null>(null);
@@ -48,6 +68,7 @@ export default function CharacterCreator() {
         setPortraitColor(null);
         setMotivation("");
         setJobClass("");
+        setRoleplayTraitValues(EMPTY_ROLEPLAY_TRAIT_VALUES);
         setSaveError(null);
         setCharacterToConfirm(null);
         setWingkinSelectionKey((key) => key + 1);
@@ -72,6 +93,10 @@ export default function CharacterCreator() {
         setWingkin(value);
     }
 
+    function handleRoleplayTraitChange(name: keyof RoleplayTraitValues, value: string) {
+        setRoleplayTraitValues((current) => ({ ...current, [name]: value }));
+    }
+
     function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
         setSaveError(null);
@@ -89,32 +114,45 @@ export default function CharacterCreator() {
             positiveAdjective: readField(formData, "positiveAdjective"),
             negativeAdjective: readField(formData, "negativeAdjective"),
             professionNoun: readField(formData, "professionNoun"),
-            talentVerb: readField(formData, "talentVerb"),
-            adverb: readField(formData, "adverb"),
+            talentPhrase: [
+                readField(formData, "talentVerb"),
+                readField(formData, "adverb"),
+            ].join(" "),
         };
 
+        const roleplayTraitWords = [
+            roleplayTraits.positiveAdjective,
+            roleplayTraits.negativeAdjective,
+            roleplayTraits.professionNoun,
+            readField(formData, "talentVerb"),
+            readField(formData, "adverb"),
+        ];
         if (motivation === "Roleplayer") {
             roleplayTraits.roleplayerTrait = {
                 positiveAdjective: readField(formData, "roleplayerPositiveAdjective"),
                 positiveNoun: readField(formData, "roleplayerPositiveNoun"),
-                actionVerb: readField(formData, "roleplayerActionVerb"),
-                pluralNoun: readField(formData, "roleplayerPluralNoun"),
-                adverb: readField(formData, "roleplayerAdverb"),
+                actionPhrase: [
+                    readField(formData, "roleplayerActionVerb"),
+                    readField(formData, "roleplayerPluralNoun"),
+                    readField(formData, "roleplayerAdverb"),
+                ].join(" "),
             };
+            roleplayTraitWords.push(
+                roleplayTraits.roleplayerTrait.positiveAdjective,
+                roleplayTraits.roleplayerTrait.positiveNoun,
+                readField(formData, "roleplayerActionVerb"),
+                readField(formData, "roleplayerPluralNoun"),
+                readField(formData, "roleplayerAdverb"),
+            );
         }
 
-        const traitWords = [
-            roleplayTraits.positiveAdjective,
-            roleplayTraits.negativeAdjective,
-            roleplayTraits.professionNoun,
-            roleplayTraits.talentVerb,
-            roleplayTraits.adverb,
-            ...(roleplayTraits.roleplayerTrait
-                ? Object.values(roleplayTraits.roleplayerTrait)
-                : []),
-        ];
-        if (!name || traitWords.some((word) => !word)) {
+        if (!name || roleplayTraitWords.some((word) => !word)) {
             setSaveError("Enter a character name and complete each roleplaying-trait word.");
+            return;
+        }
+
+        if (name.length > MAX_CHARACTER_NAME_LENGTH) {
+            setSaveError(`Character names must be ${MAX_CHARACTER_NAME_LENGTH} characters or fewer.`);
             return;
         }
 
@@ -129,6 +167,7 @@ export default function CharacterCreator() {
             motivation,
             jobClass,
             roleplayTraits,
+            dycen: [createNormalD6()],
             currentHp: classStats.hp,
             currentMv: classStats.mv,
         });
@@ -210,7 +249,7 @@ export default function CharacterCreator() {
                         </div>
 
                         <article className="flex flex-col overflow-hidden rounded-xl border border-sky-dark/25 bg-sky-dark/5 shadow-sm sm:flex-row">
-                            <div className="relative h-24 w-full shrink-0 bg-sky-dark/10 sm:aspect-[2/1] sm:h-auto sm:w-1/4">
+                            <div className="relative h-24 w-full shrink-0 bg-sky-dark/10 sm:aspect-2/1 sm:h-auto sm:w-1/4">
                                 <Image
                                     src={getWingkinPortraitPath(
                                         characterToConfirm.wingkin,
@@ -294,7 +333,11 @@ export default function CharacterCreator() {
                     onPortraitColorChange={setPortraitColor}
                 />
                 <MotivationSelection value={motivation} onChange={setMotivation} />
-                <RoleplayTraitsFields motivation={motivation} />
+                <RoleplayTraitsFields
+                    motivation={motivation}
+                    values={roleplayTraitValues}
+                    onChange={handleRoleplayTraitChange}
+                />
                 <JobClassSelection value={jobClass} onChange={setJobClass} />
                 <CharacterNameField />
 

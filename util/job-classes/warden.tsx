@@ -23,7 +23,6 @@ export const WARDEN_CLASS: JobClassData = {
     stats: {
         hp: 50,
         mv: 4,
-        roleplayTrait: "Defensive",
         roleplayTraitTerms: ["Protective", "Loyal", "Guarded", "Selflessness"],
         roleplayTraitDescription: highlightBracketedTerms(
             "You are [Protective] and [Loyal] to your friends. To others, you might be quite [Guarded], using [Selflessness] as an excuse to avoid personal troubles.",

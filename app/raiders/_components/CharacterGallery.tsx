@@ -8,6 +8,7 @@ import {
     deleteCharacter,
     loadCharacters,
     getWingkinPortraitPath,
+    hasWideWingkinPortrait,
     getRoleplayTraitTerms,
     type SavedCharacter,
     WINGKIN_OPTIONS,
@@ -109,6 +110,7 @@ export default function CharacterGallery() {
                 <div className="grid gap-5">
                     {characters.map((character) => {
                         const wingkin = wingkinByName[character.wingkin];
+                        const hasWidePortrait = hasWideWingkinPortrait(character.wingkin);
                         const classStats = JOB_CLASS_DATA[character.jobClass].stats;
                         const roleplayTraitTerms = [
                             ...classStats.roleplayTraitTerms,
@@ -116,59 +118,84 @@ export default function CharacterGallery() {
                         ];
 
                         return (
-                            <article
-                                key={character.id}
-                                className="flex flex-col overflow-hidden rounded-xl border border-sky-dark/25 bg-sky-dark/5 shadow-sm sm:flex-row"
-                            >
-                                <div className="relative h-20 w-full shrink-0 bg-sky-dark/10 sm:aspect-[2/1] sm:h-auto sm:w-1/4">
-                                    <Image
-                                        src={getWingkinPortraitPath(
-                                            character.wingkin,
-                                            character.portraitVariation,
-                                            character.portraitColor,
-                                        )}
-                                        alt={`${wingkin.name} portrait, color ${character.portraitColor}`}
-                                        fill
-                                        unoptimized
-                                        sizes="(min-width: 640px) 25vw, 100vw"
-                                        className="object-contain"
-                                        style={{ imageRendering: "pixelated" }}
-                                    />
-                                </div>
-                                <div className="min-w-0 flex-1 space-y-4 p-5 text-ink/80">
-                                    <div className="flex items-start justify-between gap-4 border-b border-sky-dark/15 pb-3">
-                                        <div>
-                                            <h2 className="font-serif text-3xl font-bold text-ink">
-                                                {character.name}
-                                            </h2>
-                                            <p className="mt-1 text-base font-semibold text-sky-dark">
-                                                {character.wingkin} - {character.jobClass}
-                                            </p>
-                                        </div>
-                                        <button
-                                            type="button"
-                                            onClick={() => handleDelete(character)}
-                                            aria-label={`Delete ${character.name}`}
-                                            className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-red-700/40 px-3 py-2 text-base font-semibold text-red-800 transition-colors hover:bg-red-700/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-800"
-                                        >
-                                            <FiTrash2 aria-hidden="true" />
-                                            Delete
-                                        </button>
+                            <article key={character.id} className="relative">
+                                <Link
+                                    href={`/raiders/${encodeURIComponent(character.id)}`}
+                                    aria-label={`View ${character.name} character sheet`}
+                                    className="flex flex-col overflow-hidden rounded-xl border border-sky-dark/25 bg-sky-dark/5 shadow-sm transition-colors hover:border-sky-dark/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-dark sm:flex-row"
+                                >
+                                    <div className="relative h-20 w-full shrink-0 sm:aspect-2/1 sm:h-auto sm:w-1/4">
+                                        <Image
+                                            src={getWingkinPortraitPath(
+                                                character.wingkin,
+                                                character.portraitVariation,
+                                                character.portraitColor,
+                                            )}
+                                            alt={`${wingkin.name} portrait, color ${character.portraitColor}`}
+                                            fill
+                                            unoptimized
+                                            sizes="(min-width: 640px) 25vw, 100vw"
+                                            className={`object-contain ${
+                                                hasWidePortrait
+                                                    ? "!left-[-25%] !w-[150%] !max-w-none"
+                                                    : ""
+                                            }`}
+                                            style={{ imageRendering: "pixelated" }}
+                                        />
                                     </div>
-                                    <ul
-                                        aria-label="Roleplay trait terms"
-                                        className="flex flex-wrap gap-2"
-                                    >
-                                        {roleplayTraitTerms.map((term, index) => (
-                                            <li
-                                                key={`${index}-${term}`}
-                                                className="inline-block rounded-md border border-sky-dark/30 bg-sky/20 px-1.5 py-0.5 text-sky-dark"
-                                            >
-                                                {term}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
+                                    <div className="min-w-0 flex-1 space-y-4 p-5 text-ink/80 sm:pl-[calc(6.25%+1.25rem)]">
+                                        <div className="border-b border-sky-dark/15 pb-3 pr-24">
+                                            <div>
+                                                <h2 className="font-serif text-3xl font-bold text-ink">
+                                                    {character.name}
+                                                </h2>
+                                                <p className="mt-1 text-base font-semibold text-sky-dark">
+                                                    {character.wingkin} - {character.jobClass}
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <ul
+                                            aria-label="Roleplay trait terms"
+                                            className="flex flex-wrap gap-2"
+                                        >
+                                            {roleplayTraitTerms.map((term, index) => (
+                                                <li
+                                                    key={`${index}-${term}`}
+                                                    className="inline-block rounded-md border border-sky-dark/30 bg-sky/20 px-1.5 py-0.5 text-sky-dark"
+                                                >
+                                                    {term}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                        <section aria-label="Dycen collection">
+                                            <h3 className="mb-2 font-semibold text-ink">Dycen</h3>
+                                            <ul className="flex flex-wrap gap-2">
+                                                {character.dycen.map((die, dieIndex) => (
+                                                    <li
+                                                        key={`${die.numberOfFaces}-${dieIndex}`}
+                                                        className="rounded-lg border border-sky-dark/25 bg-paper px-3 py-2"
+                                                    >
+                                                        <span className="font-semibold text-sky-dark">
+                                                            d{die.numberOfFaces}:
+                                                        </span>{" "}
+                                                        <span className="text-sm text-ink/75">
+                                                            {die.faces.join(", ")}
+                                                        </span>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </section>
+                                    </div>
+                                </Link>
+                                <button
+                                    type="button"
+                                    onClick={() => handleDelete(character)}
+                                    aria-label={`Delete ${character.name}`}
+                                    className="absolute right-4 top-[5.75rem] z-10 inline-flex items-center gap-2 rounded-lg border border-red-700/40 bg-paper px-3 py-2 text-base font-semibold text-red-800 transition-colors hover:bg-red-700/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-800 sm:top-4 cursor-pointer"
+                                >
+                                    <FiTrash2 aria-hidden="true" />
+                                    Delete
+                                </button>
                             </article>
                         );
                     })}

@@ -1,3 +1,5 @@
+import { createNormalD6, isDycenCollection, type Dycen } from "./dycen";
+
 export const WINGKIN_OPTIONS = [
     {
         name: "Avia",
@@ -50,7 +52,7 @@ export const MOTIVATION_OPTIONS = [
     {
         name: "Roleplayer",
         flavorText: "It's about the fight, it's what the fight means to you. Everyone else may have selfish goals when they raid, but you are here to serve the will of the Dream to its fullest. You are resourceful, for you know how best to stick to your own morals and creed.",
-        effect: "Gain an additional roleplay trait describing how your allies regard you.",
+        effect: "Gain an additional roleplay trait phrase.",
     },
 ] as const;
 
@@ -89,7 +91,7 @@ export const JOB_CLASS_OPTIONS = [
         name: "Zephyr",
         href: "/rulebook/resources/job-classes/zephyr",
         subtitle: "Eye of the Storm",
-        description: "Shapes wind for control and disruption.",
+        description: "Dominates the battlefield from within their storm.",
     },
 ] as const;
 
@@ -114,6 +116,18 @@ export type RoleplayTraits = {
     positiveAdjective: string;
     negativeAdjective: string;
     professionNoun: string;
+    talentPhrase: string;
+    roleplayerTrait?: {
+        positiveAdjective: string;
+        positiveNoun: string;
+        actionPhrase: string;
+    };
+};
+
+type LegacyRoleplayTraits = {
+    positiveAdjective: string;
+    negativeAdjective: string;
+    professionNoun: string;
     talentVerb: string;
     adverb: string;
     roleplayerTrait?: {
@@ -130,17 +144,14 @@ export function getRoleplayTraitTerms(traits: RoleplayTraits) {
         traits.positiveAdjective,
         traits.negativeAdjective,
         traits.professionNoun,
-        traits.talentVerb,
-        traits.adverb,
+        traits.talentPhrase,
     ];
 
     if (traits.roleplayerTrait) {
         terms.push(
             traits.roleplayerTrait.positiveAdjective,
             traits.roleplayerTrait.positiveNoun,
-            traits.roleplayerTrait.actionVerb,
-            traits.roleplayerTrait.pluralNoun,
-            traits.roleplayerTrait.adverb,
+            traits.roleplayerTrait.actionPhrase,
         );
     }
 
@@ -157,6 +168,7 @@ export type SavedCharacter = {
     motivation: Motivation;
     jobClass: JobClass;
     roleplayTraits: RoleplayTraits;
+    dycen: Dycen[];
     currentHp?: number;
     currentMv?: number;
 };
@@ -166,6 +178,10 @@ const PORTRAIT_COLOR_COUNT = 20;
 
 export function getWingkinVariations(wingkin: Wingkin) {
     return WINGKIN_VARIATIONS[wingkin];
+}
+
+export function hasWideWingkinPortrait(wingkin: Wingkin) {
+    return wingkin === "Draco" || wingkin === "Chiro";
 }
 
 export function getWingkinPortraitPath(
@@ -209,33 +225,38 @@ function hasStringFields(
     return fields.every((field) => typeof record[field] === "string");
 }
 
-function isRoleplayTraits(value: unknown): value is RoleplayTraits {
+function isRoleplayTraits(value: unknown): value is RoleplayTraits | LegacyRoleplayTraits {
     if (
         !hasStringFields(value, [
             "positiveAdjective",
             "negativeAdjective",
             "professionNoun",
-            "talentVerb",
-            "adverb",
         ])
     ) {
+        return false;
+    }
+
+    const hasTalentPhrase = hasStringFields(value, ["talentPhrase"]);
+    const hasLegacyTalentFields = hasStringFields(value, ["talentVerb", "adverb"]);
+    if (!hasTalentPhrase && !hasLegacyTalentFields) {
         return false;
     }
 
     const roleplayerTrait = value.roleplayerTrait;
     return (
         roleplayerTrait === undefined ||
-        hasStringFields(roleplayerTrait, [
-            "positiveAdjective",
-            "positiveNoun",
-            "actionVerb",
-            "pluralNoun",
-            "adverb",
-        ])
+        (hasStringFields(roleplayerTrait, ["positiveAdjective", "positiveNoun"]) &&
+            (hasStringFields(roleplayerTrait, ["actionPhrase"]) ||
+                hasStringFields(roleplayerTrait, ["actionVerb", "pluralNoun", "adverb"])))
     );
 }
 
-function isSavedCharacter(value: unknown): value is SavedCharacter {
+type LegacySavedCharacter = Omit<SavedCharacter, "dycen" | "roleplayTraits"> & {
+    dycen?: Dycen[];
+    roleplayTraits: RoleplayTraits | LegacyRoleplayTraits;
+};
+
+function isSavedCharacter(value: unknown): value is SavedCharacter | LegacySavedCharacter {
     if (typeof value !== "object" || value === null) {
         return false;
     }
@@ -251,6 +272,7 @@ function isSavedCharacter(value: unknown): value is SavedCharacter {
         (character.currentMv === undefined ||
             (typeof character.currentMv === "number" &&
                 Number.isFinite(character.currentMv))) &&
+        (character.dycen === undefined || isDycenCollection(character.dycen)) &&
         isOneOf(character.wingkin, WINGKIN_OPTIONS) &&
         isOneOf(character.motivation, MOTIVATION_OPTIONS) &&
         isOneOf(character.jobClass, JOB_CLASS_OPTIONS) &&
@@ -271,6 +293,34 @@ function isSavedCharacter(value: unknown): value is SavedCharacter {
     return false;
 }
 
+function normalizeRoleplayTraits(
+    traits: RoleplayTraits | LegacyRoleplayTraits,
+): RoleplayTraits {
+    if ("talentPhrase" in traits) {
+        return traits;
+    }
+
+    return {
+        positiveAdjective: traits.positiveAdjective,
+        negativeAdjective: traits.negativeAdjective,
+        professionNoun: traits.professionNoun,
+        talentPhrase: `${traits.talentVerb} ${traits.adverb}`,
+        ...(traits.roleplayerTrait
+            ? {
+                  roleplayerTrait: {
+                      positiveAdjective: traits.roleplayerTrait.positiveAdjective,
+                      positiveNoun: traits.roleplayerTrait.positiveNoun,
+                      actionPhrase: [
+                          traits.roleplayerTrait.actionVerb,
+                          traits.roleplayerTrait.pluralNoun,
+                          traits.roleplayerTrait.adverb,
+                      ].join(" "),
+                  },
+              }
+            : {}),
+    };
+}
+
 export function loadCharacters(): SavedCharacter[] {
     const storedCharacters = window.localStorage.getItem(STORAGE_KEY);
     if (!storedCharacters) {
@@ -284,6 +334,8 @@ export function loadCharacters(): SavedCharacter[] {
 
     return parsed.map((character) => ({
         ...character,
+        roleplayTraits: normalizeRoleplayTraits(character.roleplayTraits),
+        dycen: character.dycen ?? [createNormalD6()],
         portraitVariation:
             character.portraitVariation ?? getWingkinVariations(character.wingkin)[0].id,
         portraitColor: character.portraitColor ?? 1,
@@ -294,6 +346,21 @@ export function saveCharacter(character: SavedCharacter): SavedCharacter[] {
     const characters = [character, ...loadCharacters()];
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(characters));
     return characters;
+}
+
+export function updateCharacter(updatedCharacter: SavedCharacter): SavedCharacter[] {
+    const characters = loadCharacters();
+    const characterIndex = characters.findIndex(
+        (character) => character.id === updatedCharacter.id,
+    );
+    if (characterIndex === -1) {
+        throw new Error("The character to update is not saved in this browser.");
+    }
+
+    const updatedCharacters = [...characters];
+    updatedCharacters[characterIndex] = updatedCharacter;
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedCharacters));
+    return updatedCharacters;
 }
 
 export function deleteCharacter(id: string): SavedCharacter[] {

@@ -60,7 +60,7 @@ export default function WingkinSelection({
                 <div
                     ref={selectionRef}
                     style={selectionMinHeight === null ? undefined : { minHeight: selectionMinHeight }}
-                    className={`mt-4 grid min-h-[44rem] gap-6 ${
+                    className={`mt-4 grid min-h-176 gap-6 ${
                         step !== "wingkin" ? "grid-cols-1 sm:grid-cols-3" : "grid-cols-1 sm:grid-cols-2"
                     }`}
                 >
@@ -184,7 +184,7 @@ export default function WingkinSelection({
                                         <div
                                             role="group"
                                             aria-label={`${value} portrait variations`}
-                                            className={`mt-4 grid max-h-[28rem] ${portraitGridColumns} gap-3 overflow-y-auto overscroll-contain pr-2`}
+                                            className={`mt-4 grid max-h-112 ${portraitGridColumns} gap-3 overflow-y-auto overscroll-contain pr-2`}
                                         >
                                             {getWingkinVariations(value).map((variation, index) => (
                                                 <button
@@ -256,7 +256,7 @@ export default function WingkinSelection({
                                         <div
                                             role="group"
                                             aria-label="Portrait color options"
-                                            className={`mt-4 grid max-h-[28rem] ${portraitGridColumns} gap-3 overflow-y-auto overscroll-contain pr-2`}
+                                            className={`mt-4 grid max-h-112 ${portraitGridColumns} gap-3 overflow-y-auto overscroll-contain pr-2`}
                                         >
                                             {Array.from({ length: 20 }, (_, index) => index + 1).map(
                                                 (color) => (
