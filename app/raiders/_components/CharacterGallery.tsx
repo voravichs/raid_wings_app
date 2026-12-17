@@ -137,7 +137,7 @@ export default function CharacterGallery() {
                                             sizes="(min-width: 640px) 25vw, 100vw"
                                             className={`object-contain ${
                                                 hasWidePortrait
-                                                    ? "!left-[-25%] !w-[150%] !max-w-none"
+                                                    ? "left-[-25%]! w-[150%]! max-w-none!"
                                                     : ""
                                             }`}
                                             style={{ imageRendering: "pixelated" }}
@@ -191,7 +191,7 @@ export default function CharacterGallery() {
                                     type="button"
                                     onClick={() => handleDelete(character)}
                                     aria-label={`Delete ${character.name}`}
-                                    className="absolute right-4 top-[5.75rem] z-10 inline-flex items-center gap-2 rounded-lg border border-red-700/40 bg-paper px-3 py-2 text-base font-semibold text-red-800 transition-colors hover:bg-red-700/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-800 sm:top-4 cursor-pointer"
+                                    className="absolute right-4 top-23 z-10 inline-flex items-center gap-2 rounded-lg border border-red-700/40 bg-paper px-3 py-2 text-base font-semibold text-red-800 transition-colors hover:bg-red-700/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-800 sm:top-4 cursor-pointer"
                                 >
                                     <FiTrash2 aria-hidden="true" />
                                     Delete

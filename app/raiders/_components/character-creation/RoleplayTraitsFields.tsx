@@ -1,4 +1,7 @@
+import { useState } from "react";
+import { FiShuffle } from "react-icons/fi";
 import TextField from "./TextField";
+import { roleplayTraitWordTables } from "./roleplayTraitWordTables";
 import type { Motivation } from "@/util/characters";
 
 export type RoleplayTraitValues = {
@@ -19,6 +22,64 @@ type RoleplayTraitsFieldsProps = {
     values: RoleplayTraitValues;
     onChange: (name: keyof RoleplayTraitValues, value: string) => void;
 };
+
+const mainTraitFields = [
+    "positiveAdjective", "negativeAdjective", "professionNoun", "talentVerb", "adverb",
+] as const satisfies readonly (keyof RoleplayTraitValues)[];
+
+const bonusTraitFields = [
+    "roleplayerPositiveAdjective", "roleplayerPositiveNoun", "roleplayerActionVerb",
+    "roleplayerPluralNoun", "roleplayerAdverb",
+] as const satisfies readonly (keyof RoleplayTraitValues)[];
+
+function TraitSuggestion({
+    fields,
+    bonus = false,
+    onChange,
+}: {
+    fields: readonly (keyof RoleplayTraitValues)[];
+    bonus?: boolean;
+    onChange: RoleplayTraitsFieldsProps["onChange"];
+}) {
+    const [suggestion, setSuggestion] = useState<string[] | null>(null);
+    const label = bonus ? "roleplayer bonus traits" : "roleplaying traits";
+
+    function suggest() {
+        setSuggestion(fields.map((field) => {
+            const words = roleplayTraitWordTables[field];
+            return words[Math.floor(Math.random() * words.length)];
+        }));
+    }
+
+    return (
+        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <button
+                type="button"
+                onClick={suggest}
+                aria-label={`Suggest random ${label}`}
+                className="inline-flex items-center gap-2 rounded-lg border border-sky-dark/40 px-3 py-2 text-sm font-semibold text-sky-dark hover:bg-sky-dark/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-dark"
+            >
+                <FiShuffle aria-hidden="true" />
+                Random suggestion
+            </button>
+            <p role="status" aria-atomic="true" className="text-sm text-ink/80">
+                {suggestion && (bonus
+                    ? `Suggestion: A ${suggestion[0]} ${suggestion[1]} that can ${suggestion[2]} ${suggestion[3]} ${suggestion[4]}.`
+                    : `Suggestion: A ${suggestion[0]}, ${suggestion[1]} ${suggestion[2]} that ${suggestion[3]} ${suggestion[4]}.`)}
+            </p>
+            {suggestion && (
+                <button
+                    type="button"
+                    onClick={() => fields.forEach((field, index) => onChange(field, suggestion[index]))}
+                    aria-label={`Apply suggested ${label}`}
+                    className="text-sm font-semibold text-sky-dark underline underline-offset-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-dark"
+                >
+                    Apply suggestion
+                </button>
+            )}
+        </div>
+    );
+}
 
 function phraseTerm(value: string, label: string) {
     return value ? (
@@ -48,35 +109,41 @@ export default function RoleplayTraitsFields({
                 {phraseTerm(values.talentVerb, "Talent Verb")}{" "}
                 {phraseTerm(values.adverb, "Adverb")}.
             </p>
+            <TraitSuggestion fields={mainTraitFields} onChange={onChange} />
             <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 <TextField
                     name="positiveAdjective"
                     label="Positive adjective"
                     placeholder="Carefree"
+                    value={values.positiveAdjective}
                     onChange={(value) => onChange("positiveAdjective", value)}
                 />
                 <TextField
                     name="negativeAdjective"
                     label="Negative adjective"
                     placeholder="Lackadaisical"
+                    value={values.negativeAdjective}
                     onChange={(value) => onChange("negativeAdjective", value)}
                 />
                 <TextField
                     name="professionNoun"
                     label="Profession noun"
                     placeholder="Wanderer"
+                    value={values.professionNoun}
                     onChange={(value) => onChange("professionNoun", value)}
                 />
                 <TextField
                     name="talentVerb"
                     label="Talent verb"
                     placeholder="Sings"
+                    value={values.talentVerb}
                     onChange={(value) => onChange("talentVerb", value)}
                 />
                 <TextField
                     name="adverb"
                     label="Adverb"
                     placeholder="Beautifully"
+                    value={values.adverb}
                     onChange={(value) => onChange("adverb", value)}
                 />
             </div>
@@ -92,11 +159,13 @@ export default function RoleplayTraitsFields({
                         {phraseTerm(values.roleplayerPluralNoun, "Plural Noun")}{" "}
                         {phraseTerm(values.roleplayerAdverb, "Adverb")}.
                     </p>
+                    <TraitSuggestion fields={bonusTraitFields} bonus onChange={onChange} />
                     <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                         <TextField
                             name="roleplayerPositiveAdjective"
                             label="Positive adjective"
                             placeholder="Reliable"
+                            value={values.roleplayerPositiveAdjective}
                             onChange={(value) =>
                                 onChange("roleplayerPositiveAdjective", value)
                             }
@@ -105,24 +174,28 @@ export default function RoleplayTraitsFields({
                             name="roleplayerPositiveNoun"
                             label="Positive noun"
                             placeholder="Guardian"
+                            value={values.roleplayerPositiveNoun}
                             onChange={(value) => onChange("roleplayerPositiveNoun", value)}
                         />
                         <TextField
                             name="roleplayerActionVerb"
                             label="Action verb"
                             placeholder="Inspire"
+                            value={values.roleplayerActionVerb}
                             onChange={(value) => onChange("roleplayerActionVerb", value)}
                         />
                         <TextField
                             name="roleplayerPluralNoun"
                             label="Plural noun"
                             placeholder="Allies"
+                            value={values.roleplayerPluralNoun}
                             onChange={(value) => onChange("roleplayerPluralNoun", value)}
                         />
                         <TextField
                             name="roleplayerAdverb"
                             label="Adverb"
                             placeholder="Fearlessly"
+                            value={values.roleplayerAdverb}
                             onChange={(value) => onChange("roleplayerAdverb", value)}
                         />
                     </div>

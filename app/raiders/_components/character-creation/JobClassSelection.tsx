@@ -8,7 +8,10 @@ import JobClassStats from "@/util/job-classes/JobClassStats";
 import { JobClassArts, JobClassIntroduction } from "@/util/job-classes/helpers";
 import { JOB_CLASS_DATA } from "@/util/job-classes/registry";
 import ChoiceCard from "./ChoiceCard";
+import SuggestionRoller from "./SuggestionRoller";
 import { JOB_CLASS_OPTIONS, type JobClass } from "@/util/characters";
+
+const jobClassSuggestions = ["Astra", "Gambit", "Phoenix", "Quill", "Warden", "Zephyr"] as const satisfies readonly JobClass[];
 
 type JobClassSelectionProps = {
     value: JobClass | "";
@@ -22,11 +25,11 @@ export default function JobClassSelection({ value, onChange }: JobClassSelection
     const selectedClass = focused ? JOB_CLASS_DATA[value] : null;
 
     return (
-        <fieldset>
-            <legend className="font-serif text-2xl font-bold text-ink">4. Choose your Job Class</legend>
+        <fieldset className="relative">
+            <legend className="font-serif text-2xl font-bold text-ink lg:pr-56">4. Choose your Job Class</legend>
             <LayoutGroup id="job-class-selection">
                 <div
-                    className={`mt-4 grid gap-6 ${
+                    className={`mt-4 grid gap-6 lg:mt-8 ${
                         focused
                             ? "grid-cols-1"
                             : "grid-cols-1 sm:grid-cols-2 xl:grid-cols-3"

@@ -58,7 +58,7 @@ export default function CharacterCreator() {
     const [roleplayTraitValues, setRoleplayTraitValues] =
         useState<RoleplayTraitValues>(EMPTY_ROLEPLAY_TRAIT_VALUES);
     const [saveError, setSaveError] = useState<string | null>(null);
-    const [wingkinSelectionKey, setWingkinSelectionKey] = useState(0);
+    const [selectionKey, setSelectionKey] = useState(0);
     const [characterToConfirm, setCharacterToConfirm] = useState<SavedCharacter | null>(null);
 
     const handleReset = useCallback(() => {
@@ -71,7 +71,7 @@ export default function CharacterCreator() {
         setRoleplayTraitValues(EMPTY_ROLEPLAY_TRAIT_VALUES);
         setSaveError(null);
         setCharacterToConfirm(null);
-        setWingkinSelectionKey((key) => key + 1);
+        setSelectionKey((key) => key + 1);
     }, []);
 
     useEffect(() => {
@@ -324,7 +324,7 @@ export default function CharacterCreator() {
                 className="space-y-10"
             >
                 <WingkinSelection
-                    key={wingkinSelectionKey}
+                    key={`wingkin-${selectionKey}`}
                     value={wingkin}
                     onChange={handleWingkinChange}
                     portraitVariation={portraitVariation}
@@ -332,13 +332,14 @@ export default function CharacterCreator() {
                     portraitColor={portraitColor}
                     onPortraitColorChange={setPortraitColor}
                 />
-                <MotivationSelection value={motivation} onChange={setMotivation} />
+                <MotivationSelection key={`motivation-${selectionKey}`} value={motivation} onChange={setMotivation} />
                 <RoleplayTraitsFields
+                    key={`traits-${selectionKey}`}
                     motivation={motivation}
                     values={roleplayTraitValues}
                     onChange={handleRoleplayTraitChange}
                 />
-                <JobClassSelection value={jobClass} onChange={setJobClass} />
+                <JobClassSelection key={`job-class-${selectionKey}`} value={jobClass} onChange={setJobClass} />
                 <CharacterNameField />
 
                 {saveError && (

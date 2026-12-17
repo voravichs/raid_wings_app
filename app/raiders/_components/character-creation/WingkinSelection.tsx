@@ -3,6 +3,7 @@ import Image from "next/image";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
 import ContentCard from "@/components/ui/ContentCard";
+import SuggestionRoller from "./SuggestionRoller";
 import {
     getWingkinPortraitPath,
     getWingkinVariations,
@@ -10,6 +11,8 @@ import {
     type WingkinVariation,
     WINGKIN_OPTIONS,
 } from "@/util/characters";
+
+const wingkinSuggestions = ["Avia", "Avia", "Avia", "Draco", "Lepido", "Chiro"] as const satisfies readonly Wingkin[];
 
 type WingkinSelectionProps = {
     value: Wingkin | "";
@@ -53,9 +56,14 @@ export default function WingkinSelection({
     }
 
     return (
-        <fieldset>
-            <legend className="font-serif text-2xl font-bold text-ink">1. Choose your Wingkin</legend>
-            <p className="mt-1 text-ink/70 mb-8">Your Wingkin is purely cosmetic, just choose your favorite.</p>
+        <fieldset className="relative">
+            <legend className="font-serif text-2xl font-bold text-ink lg:pr-56">1. Choose your Wingkin</legend>
+            <div className="mt-1 mb-8 flex flex-wrap items-center justify-between gap-3 lg:block lg:pr-56">
+                <p className="text-ink/70">Your Wingkin is purely cosmetic, just choose your favorite.</p>
+                <div className="ml-auto lg:absolute lg:-top-8 lg:right-0">
+                    <SuggestionRoller choice="Wingkin" outcomes={wingkinSuggestions} />
+                </div>
+            </div>
             <LayoutGroup id="wingkin-selection">
                 <div
                     ref={selectionRef}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import D6Roller from "./D6Roller";
+import PolyhedralRoller from "./PolyhedralRoller";
 
 type D6RollResultProps = Readonly<{
     outcomes: readonly [string, string, string, string, string, string];
@@ -21,12 +21,12 @@ export default function D6RollResult({ outcomes, prompt, resultTemplate }: D6Rol
         result === null ? prompt : formatResult(resultTemplate, result, outcomes[result - 1]);
 
     return (
-        <div className="my-6 flex flex-col items-center gap-3">
-            <D6Roller onRoll={setResult} />
+        <div className="my-6 flex flex-col items-center">
+            <PolyhedralRoller shape={6} onRoll={setResult} large />
             <p
                 role="status"
                 aria-atomic="true"
-                className="text-center text-sm font-medium text-ink/80"
+                className="mt-0! text-center text-sm font-medium text-ink/80"
             >
                 {output}
             </p>

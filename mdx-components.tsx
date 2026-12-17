@@ -29,6 +29,8 @@ function MdxFaDiceD6({
 }: ComponentProps<typeof FaDiceD6>) {
     return (
         <FaDiceD6
+            role="img"
+            aria-label="Dycen"
             {...props}
             className={`inline-block align-[-0.125em] text-sky-dark ${className ?? ""} size-5`}
         />
@@ -42,8 +44,7 @@ function MdxMovementIcon({
     return (
         <Image
             src="/icons/icon.svg"
-            alt=""
-            aria-hidden="true"
+            alt="MV"
             width={20}
             height={20}
             className={`inline-block align-[-0.125em] size-5 ${className ?? ""}`}
@@ -58,8 +59,9 @@ function MdxFaStar({
 }: ComponentProps<typeof FaStarOfLife>) {
     return (
         <FaStarOfLife
+            role="img"
+            aria-label="Variable, see details"
             {...props}
-            aria-hidden="true"
             className={`inline-block align-[-0.125em] ${className ?? ""} size-5`}
         />
     );

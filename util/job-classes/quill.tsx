@@ -149,6 +149,7 @@ export const QUILL_CLASS: JobClassData = {
             name: "Word Wall",
             description: "Sticks and stones may break my wings, but words will keep me alive.",
             tags: ["Defensive", "Clash", "Wordsmith", "Ink"],
+            cost: "Variable Ink",
             content: (
                 <>
                     <p>

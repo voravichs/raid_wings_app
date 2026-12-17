@@ -3,9 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { FiArrowLeft, FiRotateCcw } from "react-icons/fi";
+import { FiArrowLeft, FiDownload, FiRotateCcw } from "react-icons/fi";
 import { GiCrossedSwords, GiPeaceDove } from "react-icons/gi";
-import { motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import ClassArtCard from "@/components/ui/ClassArtCard";
 import Tooltip from "@/components/ui/Tooltip";
 import {
@@ -17,6 +17,7 @@ import {
     updateCharacter,
 } from "@/util/characters";
 import CombatTrackers from "./CombatTrackers";
+import CombatActions from "./CombatActions";
 import JobClassStats from "@/util/job-classes/JobClassStats";
 import { JOB_CLASS_DATA } from "@/util/job-classes/registry";
 
@@ -72,31 +73,33 @@ export default function CharacterSheet({ characterId }: CharacterSheetProps) {
     const backToRoster = (
         <Link
             href="/raiders"
-            className="mb-6 inline-flex items-center gap-2 rounded-md text-sm font-semibold text-sky-dark underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-dark"
+            className="inline-flex items-center gap-2 rounded-md text-sm font-semibold text-sky-dark underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-dark"
         >
             <FiArrowLeft aria-hidden="true" />
             Back to roster
         </Link>
     );
 
-    function handleCombatCharacterChange(updatedCharacter: SavedCharacter) {
+    function handleCombatCharacterChange(updatedCharacter: SavedCharacter): boolean {
         try {
             updateCharacter(updatedCharacter);
             setCharacter(updatedCharacter);
             setTrackerError(null);
+            return true;
         } catch (error) {
             setTrackerError(
                 error instanceof Error
                     ? error.message
                     : "Could not save combat trackers to local storage.",
             );
+            return false;
         }
     }
 
     if (character === undefined) {
         return (
             <section className="mx-auto w-full max-w-6xl px-5 py-10 sm:px-8">
-                {backToRoster}
+                <div className="mb-6">{backToRoster}</div>
                 <p role="status" className="text-ink/70">
                     Loading character sheet...
                 </p>
@@ -107,7 +110,7 @@ export default function CharacterSheet({ characterId }: CharacterSheetProps) {
     if (storageError || !character) {
         return (
             <section className="mx-auto w-full max-w-6xl px-5 py-10 sm:px-8">
-                {backToRoster}
+                <div className="mb-6">{backToRoster}</div>
                 <h1 className="font-serif text-4xl font-bold text-ink">
                     {storageError ? "Unable to load character" : "Character not found"}
                 </h1>
@@ -141,12 +144,34 @@ export default function CharacterSheet({ characterId }: CharacterSheetProps) {
 
     return (
         <div className="mx-auto w-full max-w-6xl px-5 py-10 sm:px-8">
-            {backToRoster}
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+                {backToRoster}
+                <div className="flex flex-wrap gap-2">
+                    <button
+                        type="button"
+                        disabled
+                        title="Coming soon"
+                        className="inline-flex cursor-not-allowed items-center gap-2 rounded-md border border-sky-dark/30 px-3 py-2 text-sm font-semibold text-sky-dark opacity-60"
+                    >
+                        <FiDownload aria-hidden="true" />
+                        Download Token<span className="sr-only"> (coming soon)</span>
+                    </button>
+                    <button
+                        type="button"
+                        disabled
+                        title="Coming soon"
+                        className="inline-flex cursor-not-allowed items-center gap-2 rounded-md border border-sky-dark/30 px-3 py-2 text-sm font-semibold text-sky-dark opacity-60"
+                    >
+                        <FiDownload aria-hidden="true" />
+                        Download PDF<span className="sr-only"> (coming soon)</span>
+                    </button>
+                </div>
+            </div>
 
             <motion.header
                 layout
                 transition={layoutTransition}
-                className={`mb-8 flex flex-col overflow-hidden rounded-xl border shadow-sm transition-colors sm:flex-row ${
+                className={`mb-8 flex flex-col overflow-hidden rounded-xl border shadow-sm transition-colors sm:flex-row sm:flex-wrap ${
                     activeCombat
                         ? "border-amber-500/70 bg-amber-500/10 ring-2 ring-amber-500/30"
                         : "border-sky-dark/25 bg-sky-dark/5"
@@ -155,7 +180,7 @@ export default function CharacterSheet({ characterId }: CharacterSheetProps) {
                 <motion.div
                     layout
                     transition={layoutTransition}
-                    className="pointer-events-none relative z-0 aspect-square w-full shrink-0 sm:w-1/3 sm:self-end"
+                    className="pointer-events-none relative z-10 aspect-square w-full shrink-0 sm:w-1/3 sm:self-end"
                 >
                     <Image
                         src={getWingkinPortraitPath(
@@ -170,7 +195,7 @@ export default function CharacterSheet({ characterId }: CharacterSheetProps) {
                         sizes="(min-width: 640px) 33vw, 100vw"
                         className={`object-contain ${
                             hasWideWingkinPortrait(character.wingkin)
-                                ? "!left-[-25%] !w-[150%] !max-w-none sm:!left-[-39%]"
+                                ? "left-[-25%]! w-[150%]! max-w-none! sm:left-[-39%]!"
                                 : ""
                         }`}
                         style={{ imageRendering: "pixelated" }}
@@ -179,7 +204,7 @@ export default function CharacterSheet({ characterId }: CharacterSheetProps) {
                 <motion.div
                     layout
                     transition={layoutTransition}
-                    className="relative z-10 flex min-w-0 flex-1 flex-col justify-center p-6 sm:p-8"
+                    className="relative z-20 flex min-w-0 flex-1 flex-col justify-center p-6 sm:p-8"
                 >
                     <motion.div
                         layout
@@ -338,85 +363,90 @@ export default function CharacterSheet({ characterId }: CharacterSheetProps) {
                         </p>
                     )}
                 </motion.div>
+                <AnimatePresence initial={false}>
+                    {activeCombat && <CombatActions classData={classData} />}
+                </AnimatePresence>
             </motion.header>
 
-            <div className="space-y-8">
-                <section aria-labelledby="motivation-title">
-                    <h2
-                        id="motivation-title"
-                        className="mb-3 font-serif text-2xl font-bold text-ink"
-                    >
-                        Motivation
-                    </h2>
-                    <article className="rounded-xl border border-sky-dark/25 bg-sky-dark/5 p-5">
-                        <h3 className="font-serif text-xl font-bold text-sky-dark">
-                            {character.motivation}
-                        </h3>
-                        <p className="mt-2 text-ink/80">{motivation?.flavorText}</p>
-                        <p className="mt-2 font-semibold text-ink">{motivation?.effect}</p>
-                    </article>
-                </section>
+            <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
+                <div className="space-y-8">
+                    <section aria-labelledby="motivation-title">
+                        <h2
+                            id="motivation-title"
+                            className="mb-3 font-serif text-2xl font-bold text-ink"
+                        >
+                            Motivation
+                        </h2>
+                        <article className="rounded-xl border border-sky-dark/25 bg-sky-dark/5 p-5">
+                            <h3 className="font-serif text-xl font-bold text-sky-dark">
+                                {character.motivation}
+                            </h3>
+                            <p className="mt-2 text-ink/80">{motivation?.flavorText}</p>
+                            <p className="mt-2 font-semibold text-ink">{motivation?.effect}</p>
+                        </article>
+                    </section>
 
-                <section aria-labelledby="roleplay-traits-title">
-                    <h2
-                        id="roleplay-traits-title"
-                        className="mb-3 font-serif text-2xl font-bold text-ink"
-                    >
-                        Roleplay traits
-                    </h2>
-                    <article className="rounded-xl border border-sky-dark/25 bg-sky-dark/5 p-5">
-                        <h3 className="font-serif text-lg font-bold text-ink">
-                            Character trait
-                        </h3>
-                        <p className="mt-3 font-serif text-lg leading-8 text-ink/80">
-                            You are a{" "}
-                            <span className={traitTermClassName}>
-                                {character.roleplayTraits.positiveAdjective}
-                            </span>
-                            ,{" "}
-                            <span className={traitTermClassName}>
-                                {character.roleplayTraits.negativeAdjective}
-                            </span>{" "}
-                            <span className={traitTermClassName}>
-                                {character.roleplayTraits.professionNoun}
-                            </span>{" "}
-                            that{" "}
-                            <span className={traitTermClassName}>
-                                {character.roleplayTraits.talentPhrase}
-                            </span>
-                            .
-                        </p>
-                    </article>
-
-                    {character.roleplayTraits.roleplayerTrait && (
-                        <article className="mt-4 rounded-xl border border-sky-dark/25 bg-sky-dark/5 p-5">
+                    <section aria-labelledby="roleplay-traits-title">
+                        <h2
+                            id="roleplay-traits-title"
+                            className="mb-3 font-serif text-2xl font-bold text-ink"
+                        >
+                            Roleplay traits
+                        </h2>
+                        <article className="rounded-xl border border-sky-dark/25 bg-sky-dark/5 p-5">
                             <h3 className="font-serif text-lg font-bold text-ink">
-                                Roleplayer bonus trait
+                                Character trait
                             </h3>
                             <p className="mt-3 font-serif text-lg leading-8 text-ink/80">
-                                Your allies regard you as a{" "}
+                                You are a{" "}
                                 <span className={traitTermClassName}>
-                                    {character.roleplayTraits.roleplayerTrait.positiveAdjective}
+                                    {character.roleplayTraits.positiveAdjective}
+                                </span>
+                                ,{" "}
+                                <span className={traitTermClassName}>
+                                    {character.roleplayTraits.negativeAdjective}
                                 </span>{" "}
                                 <span className={traitTermClassName}>
-                                    {character.roleplayTraits.roleplayerTrait.positiveNoun}
+                                    {character.roleplayTraits.professionNoun}
                                 </span>{" "}
-                                that has the ability to{" "}
+                                that{" "}
                                 <span className={traitTermClassName}>
-                                    {character.roleplayTraits.roleplayerTrait.actionPhrase}
+                                    {character.roleplayTraits.talentPhrase}
                                 </span>
                                 .
                             </p>
                         </article>
-                    )}
 
-                    <JobClassStats
-                        hp={stats.hp}
-                        mv={stats.mv}
-                        roleplayTraitDescription={stats.roleplayTraitDescription}
-                        display="roleplay-trait"
-                    />
-                </section>
+                        {character.roleplayTraits.roleplayerTrait && (
+                            <article className="mt-4 rounded-xl border border-sky-dark/25 bg-sky-dark/5 p-5">
+                                <h3 className="font-serif text-lg font-bold text-ink">
+                                    Roleplayer bonus trait
+                                </h3>
+                                <p className="mt-3 font-serif text-lg leading-8 text-ink/80">
+                                    Your allies regard you as a{" "}
+                                    <span className={traitTermClassName}>
+                                        {character.roleplayTraits.roleplayerTrait.positiveAdjective}
+                                    </span>{" "}
+                                    <span className={traitTermClassName}>
+                                        {character.roleplayTraits.roleplayerTrait.positiveNoun}
+                                    </span>{" "}
+                                    that has the ability to{" "}
+                                    <span className={traitTermClassName}>
+                                        {character.roleplayTraits.roleplayerTrait.actionPhrase}
+                                    </span>
+                                    .
+                                </p>
+                            </article>
+                        )}
+
+                        <JobClassStats
+                            hp={stats.hp}
+                            mv={stats.mv}
+                            roleplayTraitDescription={stats.roleplayTraitDescription}
+                            display="roleplay-trait"
+                        />
+                    </section>
+                </div>
 
                 <section aria-labelledby="class-arts-title">
                     <h2
@@ -425,7 +455,7 @@ export default function CharacterSheet({ characterId }: CharacterSheetProps) {
                     >
                         Class arts
                     </h2>
-                    <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+                    <div className="grid grid-cols-1 items-start gap-4">
                         {classData.classArts.map(({ content, ...art }) => (
                             <ClassArtCard key={art.id} {...art} expandable>
                                 {content}
