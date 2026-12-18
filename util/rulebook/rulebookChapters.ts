@@ -46,8 +46,6 @@ export const rulebookChapters = [
                     { label: "Zephyr", href: "/rulebook/resources/job-classes/zephyr" },
                 ],
             },
-            { label: "Generating Dungeons", href: "/rulebook/resources/generating-dungeons" },
-            { label: "Designing Encounters", href: "/rulebook/resources/designing-encounters" },
             {
                 label: "Tables",
                 href: "/rulebook/resources/tables",
@@ -59,6 +57,9 @@ export const rulebookChapters = [
                     { label: "Special Dycen", href: "/rulebook/resources/tables/special-dycen" },
                 ],
             },
+            { label: "Generating Dungeons", href: "/rulebook/resources/generating-dungeons" },
+            { label: "Shop Generator", href: "/rulebook/resources/shop-generator" },
+            { label: "Dycen Roller", href: "/rulebook/resources/dycen-roller" },
             { label: "Dice Calculator", href: "/rulebook/resources/dice-calc" },
         ],
     },

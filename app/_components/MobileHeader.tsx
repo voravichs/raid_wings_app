@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/dist/client/link";
+import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
@@ -87,13 +87,13 @@ export default function MobileHeader({ isSuperWide }: MobileHeaderProps) {
                                 {isMenuOpen && (
                                     <motion.div
                                         key="mobile-menu"
-                                        className="grid grid-cols-5 overflow-hidden"
+                                        className="grid grid-cols-4 overflow-hidden"
                                         initial={{ height: 0, opacity: 0 }}
                                         animate={{ height: "auto", opacity: 1 }}
                                         exit={{ height: 0, opacity: 0 }}
                                         transition={{ duration: 0.2, ease: "easeOut" }}
                                     >
-                                        <nav aria-label="Primary navigation" className="col-span-4 font-serif">
+                                        <nav aria-label="Primary navigation" className="col-span-3 font-serif">
                                             <div className="flex flex-col px-8 py-4 gap-4">
                                                 {navItems.map(({ label, href, icon: Icon }) => (
                                                     <Link

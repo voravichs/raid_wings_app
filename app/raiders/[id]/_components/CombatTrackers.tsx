@@ -1,18 +1,17 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useId, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { FaDiceD6 } from "react-icons/fa6";
-import { FiCheck, FiEdit2, FiPlus, FiTrash2, FiX } from "react-icons/fi";
-import { dycenData } from "@/app/rulebook/resources/tables/dycen/dycenData";
+import { FiCheck, FiEdit2, FiTrash2 } from "react-icons/fi";
+import DiceFaceEditor from "@/components/dice/DiceFaceEditor";
+import DycenPresetSelector from "@/components/dice/DycenPresetSelector";
 import PolyhedralRoller from "@/components/dice/PolyhedralRoller";
 import JobClassStats from "@/util/job-classes/JobClassStats";
 import type { SavedCharacter } from "@/util/characters";
 import type { DycenShape } from "@/util/dycen";
-
-const lootShapes = Array.from(new Set(dycenData.map((entry) => entry.numberOfFaces)));
 
 type CombatTrackersProps = {
     characterDetails: ReactNode;
@@ -31,100 +30,6 @@ type CombatTrackersProps = {
     active: boolean;
     onCharacterChange: (character: SavedCharacter) => boolean;
 };
-
-function DiceFaceEditor({ dieIndex, children }: { dieIndex: number; children: ReactNode }) {
-    const id = useId();
-    const triggerRef = useRef<HTMLButtonElement>(null);
-    const popoverRef = useRef<HTMLDivElement>(null);
-    const [open, setOpen] = useState(false);
-
-    useEffect(() => {
-        if (!open) return;
-
-        function positionEditor() {
-            const trigger = triggerRef.current;
-            const popover = popoverRef.current;
-            if (!trigger || !popover) return;
-
-            const anchor = trigger.getBoundingClientRect();
-            const panel = popover.getBoundingClientRect();
-            const gap = 8;
-            const right = anchor.right + gap;
-            const leftSide = anchor.left - panel.width - gap;
-            const fitsRight = right + panel.width <= window.innerWidth - gap;
-            const fitsLeft = leftSide >= gap;
-            const left = fitsRight
-                ? right
-                : fitsLeft
-                  ? leftSide
-                  : Math.max(gap, Math.min(anchor.left, window.innerWidth - panel.width - gap));
-            const preferredTop = fitsRight || fitsLeft
-                ? anchor.top
-                : anchor.bottom + gap + panel.height <= window.innerHeight - gap
-                  ? anchor.bottom + gap
-                  : anchor.top - panel.height - gap;
-            popover.style.left = `${left}px`;
-            popover.style.top = `${Math.max(gap, Math.min(preferredTop, window.innerHeight - panel.height - gap))}px`;
-        }
-
-        positionEditor();
-        window.addEventListener("resize", positionEditor);
-        window.addEventListener("scroll", positionEditor, true);
-        return () => {
-            window.removeEventListener("resize", positionEditor);
-            window.removeEventListener("scroll", positionEditor, true);
-        };
-    }, [open]);
-
-    return (
-        <>
-            <button
-                ref={triggerRef}
-                type="button"
-                popoverTarget={id}
-                aria-label={`Edit Dycen ${dieIndex + 1} faces`}
-                aria-controls={id}
-                aria-expanded={open}
-                className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md border border-sky-dark/30 text-sky-dark hover:bg-sky-dark/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-dark"
-            >
-                <FiEdit2 aria-hidden="true" />
-            </button>
-            <div
-                ref={popoverRef}
-                id={id}
-                popover="auto"
-                role="dialog"
-                aria-label={`Edit Dycen ${dieIndex + 1} faces`}
-                onToggle={(event) => setOpen(event.newState === "open")}
-                onKeyDown={(event) => {
-                    if (event.key === "Escape") {
-                        event.preventDefault();
-                        event.currentTarget.hidePopover();
-                        triggerRef.current?.focus();
-                    }
-                }}
-                style={{ position: "fixed", inset: "auto", margin: 0 }}
-                className="z-50 max-h-[calc(100dvh-1rem)] w-48 max-w-[calc(100vw-1rem)] overflow-y-auto rounded-lg border border-sky-dark/30 bg-paper p-3 text-left text-ink shadow-lg"
-            >
-                <div className="mb-2 flex items-center justify-between gap-2">
-                    <p className="text-sm font-bold text-ink">Edit Dycen faces</p>
-                    <button
-                        type="button"
-                        aria-label="Close Dycen editor"
-                        onClick={() => {
-                            popoverRef.current?.hidePopover();
-                            triggerRef.current?.focus();
-                        }}
-                        className="cursor-pointer rounded text-sky-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-dark"
-                    >
-                        <FiX aria-hidden="true" />
-                    </button>
-                </div>
-                <div className="grid grid-cols-3 gap-2">{children}</div>
-            </div>
-        </>
-    );
-}
 
 function CharacterDieRoller({
     shape,
@@ -197,7 +102,6 @@ export default function CombatTrackers({
     const [selectedLootRoll, setSelectedLootRoll] = useState("");
     const [dieKeys, setDieKeys] = useState(() => character.dycen.map((_, index) => index));
     const nextDieKey = useRef(character.dycen.length);
-    const selectedDycen = dycenData.find((entry) => String(entry.roll) === selectedLootRoll);
     const layoutTransition = reduceMotion
         ? { duration: 0 }
         : { type: "spring" as const, stiffness: 350, damping: 32 };
@@ -491,63 +395,20 @@ export default function CombatTrackers({
                     </button>
                 </div>
                 {isEditingDycen && (
-                    <div className="mb-3 flex max-w-full flex-col items-center gap-2">
-                        <div className="flex max-w-full items-center justify-center gap-2">
-                            <select
-                                aria-label="Dycen to add"
-                                value={selectedLootRoll}
-                                onChange={(event) => {
-                                    const selection = event.currentTarget.value;
-                                    if (selection !== "" && !dycenData.some((entry) => String(entry.roll) === selection)) {
-                                        throw new Error("Invalid Dycen loot selection.");
-                                    }
-                                    setSelectedLootRoll(selection);
-                                }}
-                                className="w-40 min-w-0 rounded-md border border-sky-dark/30 bg-paper px-2 py-1 text-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-dark"
-                            >
-                                <option value="">Select Dycen</option>
-                                {lootShapes.map((shape) => (
-                                    <optgroup key={shape} label={`d${shape}`}>
-                                        {dycenData.filter((entry) => entry.numberOfFaces === shape).map((entry) => (
-                                            <option key={entry.roll} value={entry.roll}>
-                                                {`#${entry.roll}: ${entry.faces.join(", ")}`}
-                                            </option>
-                                        ))}
-                                    </optgroup>
-                                ))}
-                            </select>
-                            <button
-                                type="button"
-                                disabled={!selectedDycen}
-                                onClick={() => {
-                                    if (!selectedDycen) throw new Error("Select a Dycen before adding it.");
-                                    const saved = onCharacterChange({
-                                        ...character,
-                                        dycen: [
-                                            ...character.dycen,
-                                            {
-                                                numberOfFaces: selectedDycen.numberOfFaces,
-                                                faces: [...selectedDycen.faces],
-                                            },
-                                        ],
-                                    });
-                                    if (saved) {
-                                        const key = nextDieKey.current++;
-                                        setDieKeys((current) => [...current, key]);
-                                    }
-                                }}
-                                className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-md border border-sky-dark/30 px-2 py-1 text-sm font-semibold text-sky-dark hover:bg-sky-dark/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-dark disabled:cursor-not-allowed disabled:opacity-50"
-                            >
-                                <FiPlus aria-hidden="true" />
-                                Add Dycen
-                            </button>
-                        </div>
-                        {selectedDycen && (
-                            <p className="max-w-64 text-xs text-ink/70">
-                                {`${selectedDycen.name}: ${selectedDycen.faces.join(", ")}`}
-                            </p>
-                        )}
-                    </div>
+                    <DycenPresetSelector
+                        selectedRoll={selectedLootRoll}
+                        onSelectionChange={setSelectedLootRoll}
+                        onAdd={(die) => {
+                            const saved = onCharacterChange({
+                                ...character,
+                                dycen: [...character.dycen, die],
+                            });
+                            if (saved) {
+                                const key = nextDieKey.current++;
+                                setDieKeys((current) => [...current, key]);
+                            }
+                        }}
+                    />
                 )}
                         <motion.section
                             initial={false}

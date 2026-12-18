@@ -16,9 +16,9 @@ import { WARDEN_CLASS } from "@/util/job-classes/warden";
 
 <JobClassStats {...WARDEN_CLASS.stats} display="roleplay-trait" />
 
-## Class Arts
+<h2 id="class-arts">Class Arts</h2>
 
-<JobClassArts arts={WARDEN_CLASS.classArts} />
+<JobClassArts arts={WARDEN_CLASS.classArts} upgrades={WARDEN_CLASS.classUpgrades} />
 
 <RulebookPageNavigation
     nextLabel={WARDEN_CLASS.nextLabel}

@@ -298,7 +298,7 @@ export default function DiceContestComparison() {
         <section className="my-8">
 
             <div className="mt-8 rounded-xl border border-sky-dark/25 bg-sky-dark/5 p-5">
-                <h3 className="text-xl font-semibold">Custom Dycen</h3>
+                <h3 id="custom-dycen" className="text-xl font-semibold">Custom Dycen</h3>
                 <p className="mt-2 text-sm text-ink/70">
                     Enter 1 to {MAX_FACES} comma-separated whole-number face values for Dycen.
                     Repeated values represent separate faces. Choose 1 to {MAX_DICE} Dycen per player;

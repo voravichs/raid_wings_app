@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/dist/client/link";
+import Link from "next/link";
 import Image from "next/image";
 import { FiMail, FiMenu, FiX } from "react-icons/fi";
 import { FaBluesky } from "react-icons/fa6";
@@ -33,24 +33,28 @@ export default function MiniHeader() {
                 {/* Tablet Socials */}
                 <div className="hidden sm:block xl:hidden col-span-4 xl:col-span-3">
                     <div className="flex h-full justify-center sm:justify-end gap-8 sm:gap-16 sm:px-16">
-                        <button className="col-span-1 flex">
-                            <FiMail className="cursor-pointer my-auto mx-auto size-6 sm:size-8 text-ink transition-all" />
-                        </button>
-                        <button className="col-span-1 flex cursor-pointer">
-                            <FaBluesky className="cursor-pointer my-auto mx-auto size-6 sm:size-8 text-ink transition-all" />
-                        </button>
+                        <Tooltip content="Coming soon">
+                            <button type="button" aria-label="Email Raid Wings — coming soon" className="col-span-1 flex cursor-pointer">
+                                <FiMail className="my-auto mx-auto size-6 sm:size-8 text-white in-data-[theme=dark]:text-ink transition-all" aria-hidden="true" />
+                            </button>
+                        </Tooltip>
+                        <Tooltip content="Coming soon">
+                            <button type="button" aria-label="Raid Wings on Bluesky — coming soon" className="col-span-1 flex cursor-pointer">
+                                <FaBluesky className="my-auto mx-auto size-6 sm:size-8 text-white in-data-[theme=dark]:text-ink transition-all" aria-hidden="true" />
+                            </button>
+                        </Tooltip>
                     </div>
                 </div> 
                 
                 {/* Tablet/Desktop Navigation */}
                 <div className="hidden sm:block sm:col-span-12 xl:col-span-6 py-2">
-                    <nav aria-label="Primary navigation" className="grid h-full w-full grid-cols-5 items-center">
+                    <nav aria-label="Primary navigation" className="grid h-full w-full grid-cols-4 items-center">
                         {navItems.map(({ label, href, icon: Icon }) => (
                             <Tooltip key={href} content={label} className="h-full w-full items-center justify-center">
                                 <Link
                                     href={href}
                                     aria-label={label}
-                                    className="flex h-full w-full items-center justify-center rounded-md px-3 py-2 text-ink transition-colors duration-150 hover:bg-sky-dark/50 focus-visible:bg-paper/20 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky"
+                                    className="flex h-full w-full items-center justify-center rounded-md px-3 py-2 text-white in-data-[theme=dark]:text-ink transition-colors duration-150 hover:bg-sky-dark/50 focus-visible:bg-paper/20 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky"
                                 >
                                     <Icon className="size-8 shrink-0" aria-hidden="true" />
                                 </Link>
@@ -63,7 +67,7 @@ export default function MiniHeader() {
                 <div className="col-span-2 flex sm:hidden">
                     <button
                         type="button"
-                        className="my-auto mx-auto text-ink"
+                        className="my-auto mx-auto text-white in-data-[theme=dark]:text-ink"
                         aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
                         aria-expanded={isMenuOpen}
                         aria-controls="mobile-navigation"
@@ -89,34 +93,38 @@ export default function MiniHeader() {
                 {/* Desktop Socials */}
                 <div className="hidden xl:block col-span-4 xl:col-span-3">
                     <div className="flex h-full justify-center sm:justify-end gap-8 sm:gap-16 sm:px-16">
-                        <button className="col-span-1 flex">
-                            <FiMail className="cursor-pointer my-auto mx-auto size-6 sm:size-8 text-ink transition-all" />
-                        </button>
-                        <button className="col-span-1 flex cursor-pointer">
-                            <FaBluesky className="cursor-pointer my-auto mx-auto size-6 sm:size-8 text-ink transition-all" />
-                        </button>
+                        <Tooltip content="Coming soon">
+                            <button type="button" aria-label="Email Raid Wings — coming soon" className="col-span-1 flex cursor-pointer">
+                                <FiMail className="my-auto mx-auto size-6 sm:size-8 text-white in-data-[theme=dark]:text-ink transition-all" aria-hidden="true" />
+                            </button>
+                        </Tooltip>
+                        <Tooltip content="Coming soon">
+                            <button type="button" aria-label="Raid Wings on Bluesky — coming soon" className="col-span-1 flex cursor-pointer">
+                                <FaBluesky className="my-auto mx-auto size-6 sm:size-8 text-white in-data-[theme=dark]:text-ink transition-all" aria-hidden="true" />
+                            </button>
+                        </Tooltip>
                     </div>
                 </div> 
 
                 {/* Mobile Navigation */}
-                <div id="mobile-navigation" className="col-span-12 sm:hidden border-t border-ink/10">
+                <div id="mobile-navigation" className="col-span-12 border-t-2 border-white/60 sm:hidden">
                     <AnimatePresence initial={false}>
                         {isMenuOpen && (
                             <motion.div
                                 key="mobile-menu"
-                                className="grid grid-cols-5 overflow-hidden"
+                                className="grid grid-cols-4 overflow-hidden"
                                 initial={{ height: 0, opacity: 0 }}
                                 animate={{ height: "auto", opacity: 1 }}
                                 exit={{ height: 0, opacity: 0 }}
                                 transition={{ duration: 0.2, ease: "easeOut" }}
                             >
-                                <nav aria-label="Primary navigation" className="col-span-4 font-serif">
+                                <nav aria-label="Primary navigation" className="col-span-3 font-serif">
                                     <div className="flex flex-col px-8 py-4 gap-4">
                                         {navItems.map(({ label, href, icon: Icon }) => (
                                             <Link
                                                 key={href}
                                                 href={href}
-                                                className="flex items-center gap-3 text-xl text-white transition-transform duration-200 ease-out hover:translate-x-2 hover:text-blue-200 focus-visible:translate-x-2 border-b border-ink/10 pb-2"
+                                                className="flex items-center gap-3 border-b border-white/50 pb-2 text-xl text-white transition-transform duration-200 ease-out hover:translate-x-2 hover:text-blue-200 focus-visible:translate-x-2"
                                             >
                                                 <Icon className="size-6 shrink-0" aria-hidden="true" />
                                                 {label}
@@ -126,21 +134,25 @@ export default function MiniHeader() {
                                 </nav>
 
                                 {/* Mobile Social Media */}
-                                <div className="col-span-1 flex flex-col p-2 gap-2">
-                                    <button
-                                        type="button"
-                                        aria-label="Email Raid Wings"
-                                        className="flex h-1/2 cursor-pointer items-center justify-center rounded-xl bg-linear-to-b from-sky-light to-sky transition-colors duration-150 hover:bg-sky-dark focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
-                                    >
-                                        <FiMail className="size-10 text-white" aria-hidden="true" />
-                                    </button>
-                                    <button
-                                        type="button"
-                                        aria-label="Raid Wings on Bluesky"
-                                        className="flex h-1/2 cursor-pointer items-center justify-center rounded-xl bg-linear-to-b from-sky-light to-sky transition-colors duration-150 hover:bg-sky-dark focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
-                                    >
-                                        <FaBluesky className="size-10 text-white" aria-hidden="true" />
-                                    </button>
+                                <div className="col-span-1 flex flex-col gap-2 border-l-2 border-white/40 p-2">
+                                    <Tooltip content="Coming soon" className="h-1/2 w-full">
+                                        <button
+                                            type="button"
+                                            aria-label="Email Raid Wings — coming soon"
+                                            className="flex size-full cursor-pointer items-center justify-center rounded-xl border-2 border-white bg-paper shadow-sm transition-colors duration-150 hover:bg-white focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
+                                        >
+                                            <FiMail className="size-10 text-sky-dark" aria-hidden="true" />
+                                        </button>
+                                    </Tooltip>
+                                    <Tooltip content="Coming soon" className="h-1/2 w-full">
+                                        <button
+                                            type="button"
+                                            aria-label="Raid Wings on Bluesky — coming soon"
+                                            className="flex size-full cursor-pointer items-center justify-center rounded-xl border-2 border-white bg-paper shadow-sm transition-colors duration-150 hover:bg-white focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
+                                        >
+                                            <FaBluesky className="size-10 text-sky-dark" aria-hidden="true" />
+                                        </button>
+                                    </Tooltip>
                                 </div>
                             </motion.div>
                         )}

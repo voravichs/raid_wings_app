@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { rulebookChapters as chapters } from "@/util/rulebook/rulebookChapters";
 import ChapterDropdown from "./ChapterDropdown";
 import GradientRule from "@/components/ui/GradientRule";
+import RulebookSearch from "./RulebookSearch";
 
 function isActivePath(pathname: string, href: string) {
     return pathname.replace(/\/+$/, "") === href.replace(/\/+$/, "");
@@ -15,6 +16,7 @@ export default function RulebookSidebar() {
 
     return (
         <aside className="border-b border-sky-dark/30 px-5 py-5 lg:sticky lg:top-16 lg:max-h-[calc(100vh-4rem)] lg:overflow-y-auto lg:border-b-0 lg:border-r lg:px-6 lg:py-8">
+            <RulebookSearch />
             <nav aria-label="Rulebook chapters" className="flex gap-8 overflow-x-auto lg:block">
                 {chapters.map((chapter) => (
                     <section key={chapter.title} className="shrink-0 lg:mb-8">

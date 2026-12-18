@@ -1,3 +1,5 @@
+import TraitSuggestion from "./_components/TraitSuggestion";
+
 <p className="mb-8">Core Rules &gt; <strong>Characters</strong></p>
 
 # Characters
@@ -7,45 +9,49 @@ Character sheets in *Raid Wings* are lightweight with room to grow in complexity
 
 <h2 id="character-creation">Character Creation</h2>
 
-There are 4 choices you make for character creation: **Wingkin**, **Motivation**, **Skills**, and **Job Class**.
+There are four choices to make during character creation: **Wingkin**, **Motivation**, **Skills**, and **Job Class**.
 
 <h3 id="wingkin">Wingkin</h3>
 
-The Alates collective is made up of different **Wingkin**, genetically different species that share the gift of flight. The Alates are an egalitarian society that does not discriminate between wingkin, as for all intents and purposes they have the same capabilities as one another. This means there are no mechanical differences in picking Wingkin, just choose the one that you vibe with the most!
+The Alates collective is made up of different **Wingkin**, genetically distinct species that share the gift of flight. Alate society does not discriminate between Wingkin because they have essentially the same capabilities. Wingkin selection therefore has no mechanical effect—choose whichever one you like most!
 
-Unsure? Just pick **Avia**, as they are most common, or **roll** a dice!
+Unsure? Just pick **Avia**, as they are the most common, or **roll a die**!
 
 <D6RollResult
-    outcomes={["Avia", "Avia","Avia", "Draco", "Lepidos", "Chiro"]}
+    outcomes={["Avia", "Avia", "Avia", "Draco", "Lepido", "Chiro"]}
     prompt="Roll for Wingkin"
     resultTemplate="{result}: {outcome}"
 />
 
 <LeftPictureCard imageAlt="Wingkin Avia" imageSrc="/sprites/avia/avia_01.png">
-    ### Avia
-    Avia are the most common type of Wingkin, but also the most diverse. Avia descended from all types of avian species, and retain the wide ranging difference in plumage and stature among those species. Despite those differences in lineage, most Avia Wingkin share the same capabilities for flight, eyesight, and speech. 
+    <h3 id="avia">Avia</h3>
+
+    Avia are the most common type of Wingkin, but also the most diverse. Avia descend from many avian species and retain the wide-ranging differences in plumage and stature among those species. Despite those differences in lineage, most Avia share the same capabilities for flight, eyesight, and speech.
 </LeftPictureCard>
 
 <LeftPictureCard imageAlt="Wingkin Draco" imageSrc="/sprites/draco/draco_01.png">
-    ### Draco
+    <h3 id="draco">Draco</h3>
+
     Proud, haughty, hot-headed. The Draco are said to have been birthed from the idea of mythical dragons. By the grace of the Dream, even myths and stories are made real to the Alates. Draco are characterized by bright plumage on their crowns, tough scales, and a prehensile tail.
 </LeftPictureCard>
 
 <LeftPictureCard imageAlt="Wingkin Lepido" imageSrc="/sprites/lepido/lepido_01.png">
-    ### Lepido
-    In the old world below the clouds, there's said to have been a folk legend of a winged beast with glowing red eyes. The Dream, in its infinite wisdom, made them a reality, elevating moths and other insectoid creatures to great heights. They're not as scary their old world counterparts, and are by and large quite demure and craven. 
+    <h3 id="lepido">Lepido</h3>
+
+    In the old world below the clouds, there was said to be a folk legend about a winged beast with glowing red eyes. The Dream, in its infinite wisdom, made the legend a reality, elevating moths and other insectoid creatures to great heights. They're not as scary as their old-world counterparts and are, by and large, quite demure and craven.
 </LeftPictureCard>
 
 <LeftPictureCard imageAlt="Wingkin Chiro" imageSrc="/sprites/chiro/chiro_02.png">
-    ### Chiro
-    By the grace of the Dream, noctural bats were released from the night and given sight as the Chiro. Instinct sometimes wins however, and the Chiro have a tendency towards making behavioral tics like mouth clicking and vocal stims.
+    <h3 id="chiro">Chiro</h3>
+
+    By the grace of the Dream, nocturnal bats were released from the night and given sight as the Chiro. Instinct sometimes wins, however, and Chiro tend to exhibit behavioral tics such as mouth-clicking and vocal stims.
 </LeftPictureCard>
 
 Read more about these Wingkin in the [Lore](/lore) section!
 
 <h3 id="motivation">Motivation</h3>
 
-Alates Raiders come in all shapes and sizes. And you, as a player, also come into this game with differing MMO raiding and TTRPG experience. These motivations are a metagaming way to define how you, as a player, and you, as the character, feel about your experience as a raider. Each of these also comes with heavy mechanical bonuses, so think of these like the bonuses you pick at the start of a roguelike run (Neow from Slay the Spire).
+Alates raiders come in all shapes and sizes. Players also bring differing amounts of MMO raiding and TTRPG experience to the game. Motivations are a metagame way to define how you, as a player, and your character feel about raiding. Each one also comes with a substantial mechanical bonus, much like a bonus chosen at the start of a roguelite run.
 
 You can choose one that suits you or your character, or just roll a random one and run with it.
 
@@ -58,7 +64,7 @@ You can choose one that suits you or your character, or just roll a random one a
 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 mb-8">
     <ContentCard>
         #### Leader
-        You like to call the shots. You're the raid leader, or maybe the shot caller for your party. The sense of control you get when your minions- I mean, party members, obey is exhilarating.
+        You like to call the shots. You're the raid leader or the shot caller for your party. The sense of control you get when your minions, I mean party members, obey is exhilarating.
 
         **Effect**: 
         +2 bonus to the **Scan** action.
@@ -66,7 +72,7 @@ You can choose one that suits you or your character, or just roll a random one a
 
     <ContentCard>
         #### Battle-Hungry
-        You have an unended lust for battle. You're here to beat up big, grand bosses and nothing will stand in your way. Whose next?!
+        You have an unending lust for battle. You're here to beat big, grand bosses, and nothing will stand in your way. Who's next?!
 
         **Effect**: 
         +2 bonus to <Dycen/> when dealing damage.
@@ -77,7 +83,7 @@ You can choose one that suits you or your character, or just roll a random one a
         You're an absolute loot goblin. Everyone's here to maybe have fun, beat up some bosses, but you're here to revel in all the loot you'll find. Just don't fret when it all gets taken from you at the end of a dungeon run!
 
         **Effect**: 
-        Loot <Dycen/><Dycen/>*10 Crystals after each combat node.
+        Gain Crystals equal to 10 times the sum of three <Dycen/> rolls after each combat node.
     </ContentCard>
 
     <ContentCard>
@@ -93,7 +99,7 @@ You can choose one that suits you or your character, or just roll a random one a
         This isn't your first raid. You've seen it all, unruly party members, raid team drama, and the struggle to survive. You've got a few tricks up your sleeve to keep yourself alive.
 
         **Effect**: 
-        Free Class upgrade at the start of a session.
+        Free Item or Passive at the start of a session.
     </ContentCard>
 
     <ContentCard>
@@ -107,27 +113,29 @@ You can choose one that suits you or your character, or just roll a random one a
 
 <h3 id="skills">Roleplaying Traits</h3>
 
-Fill in the following blanks for the phrase below with words that describe your character. Each trait can be multiple words, but must represent a single idea.
+Fill in the blanks in the phrase below with words that describe your character. Each trait can contain multiple words but should represent a single idea.
 
 <div className="mt-3 rounded-lg border-l-4 border-sky-dark/50 bg-sky-dark/5 p-4 font-serif italic text-ink">
     You are a [Positive Adjective], [Negative Adjective] [Profession Noun] that [Talent Verb] [Adverb].
 </div>
 
-Each word you fill in will become a **Roleplaying Trait** that can be used in skill checks and the **Improvise** action during battle. When creating your character, note each of these traits in your character sheet
+Each word you fill in becomes a **Roleplaying Trait** that can be used in skill checks and the **Improvise** action during battle. When creating your character, note each trait on your character sheet.
 
-You should pick words that thematically represent your character rather than ones that have utility. These **Roleplaying Traits** are mostly vague guides for how you will conduct your character and how they act, so you can use more broad themes and terms for the words you choose to allow flexibility later on. Get creative with it, pop out a thesaurus if you need it!
+Choose words that represent your character thematically rather than words chosen only for utility. These **Roleplaying Traits** are broad guides for how you portray your character and how they act, so favor terms that leave room for flexibility. Get creative; a thesaurus may help!
+
+<TraitSuggestion />
 
 <h3 id="classes">Job Classes</h3>
 
-Pick a job class for your character. This is the most important decision, and will steer the course of how you play this character in combat. Each as a similar amount of skills and capabilities, but each plays wildly different from each other. Each class also comes with 4 more **Roleplay Traits**.
+Pick a job class for your character. This is the most important decision, as it will steer how you play the character in combat. Each class has a similar number of skills and capabilities, but the classes play very differently. Each class also comes with four additional **Roleplay Traits**.
 
-Pick a class and note down the HP, <MV/>, **Roleplay Traits**, and the 5 class arts you get.
+Pick a class and note its HP, <MV/>, **Roleplay Traits**, and five Class Arts.
 
 Visit the [Job Classes](/rulebook/resources/job-classes) page for more details.
 
-<h3 id="classes">Name</h3>
+<h3 id="name">Name</h3>
 
-Finally, name your character! Feel free to invent whatever name feels best for your character. The Dream bestowed the gift of names to every single Alates, but the will of Dream can be fickle and hard to understand. While there are setting-appropriate names in the Wingkin Lore (WIP), you can justify any serious or comedic name for your character by just saying "that's what the Dream named me!"
+Finally, name your character! Choose whatever name feels best. The Dream bestowed names upon every Alate, but its will can be fickle and difficult to understand. While setting-appropriate names appear in the Wingkin [Lore](/lore), you can justify any serious or comedic name by saying, "That's what the Dream named me!"
 
 <ContentCard>
 
@@ -135,17 +143,17 @@ Finally, name your character! Feel free to invent whatever name feels best for y
 
 <GradientRule/>
 
-Owen starts building his character from scratch. He doesn't have an idea in mind yet, so he decides to roll the d6 for both his Wingkin and Motivation. He gets a 6 (Chiro) for his Wingkin, and a 4 (Newbie) for his Motivation. Having some direction already, he picks the following phrase for his roleplaying traits:
+Owen starts building his character from scratch. He doesn't have an idea in mind yet, so he decides to roll a d6 for both his Wingkin and Motivation. He gets a 6 (Chiro) for Wingkin and a 4 (Newbie) for Motivation. With some direction in mind, he chooses the following phrase for his roleplaying traits:
 
-<p className="text-center">*You are a Carefree, Lackadaiscal Wanderer that Sings Beautifully.*</p>
+<p className="text-center">*You are a Carefree, Lackadaisical Wanderer that Sings Beautifully.*</p>
 
-He picks Astra as he wants to play a more simple class and already has the bonus movement from his Motivation, and names his character *Jem Hawthorne*.
+He picks Astra because he wants a simpler class and already has bonus movement from his Motivation. He names his character *Jem Hawthorne*.
 
 </ContentCard>
 
-<h3 id="classes">Character Builder</h3>
+<h3 id="character-builder">Character Builder</h3>
 
-You may use this site's built-in [character builder](/raiders   ) to create and manage your characters.
+You may use this site's built-in [character builder](/raiders) to create and manage your characters, get tokens, and download PDF character sheets.
 
 <RulebookPageNavigation
     nextLabel="Combat Nodes"

@@ -14,6 +14,17 @@ export type ClassArtData = {
     content: ReactNode;
 };
 
+export type ClassUpgradeData =
+    | {
+          roll: number;
+          baseArtType: string;
+          changes: Partial<Omit<ClassArtData, "id" | "artType">> & { name: string };
+      }
+    | {
+          roll: number;
+          art: ClassArtData;
+      };
+
 export type JobClassData = {
     name: string;
     subtitle: string;
@@ -26,6 +37,7 @@ export type JobClassData = {
         roleplayTraitTerms: readonly string[];
     };
     classArts: readonly ClassArtData[];
+    classUpgrades?: readonly ClassUpgradeData[];
     nextLabel: string;
     nextHref: string;
 };

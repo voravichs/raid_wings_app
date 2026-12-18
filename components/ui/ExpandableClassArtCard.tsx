@@ -6,6 +6,7 @@ import { FiChevronDown } from "react-icons/fi";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import ContentCard from "@/components/ui/ContentCard";
 import TagList from "@/components/ui/TagList";
+import UpgradeHighlight from "@/components/ui/UpgradeHighlight";
 
 type ExpandableClassArtCardProps = Readonly<{
     id: string;
@@ -13,6 +14,8 @@ type ExpandableClassArtCardProps = Readonly<{
     name: string;
     description: string;
     tags: readonly string[];
+    upgraded?: boolean;
+    footerAction?: ReactNode;
     children: ReactNode;
 }>;
 
@@ -22,6 +25,8 @@ export default function ExpandableClassArtCard({
     name,
     description,
     tags,
+    upgraded = false,
+    footerAction,
     children,
 }: ExpandableClassArtCardProps) {
     const [detailsOpen, setDetailsOpen] = useState(false);
@@ -47,7 +52,12 @@ export default function ExpandableClassArtCard({
             >
                 <div className="flex items-start justify-between gap-4">
                     <h4 id={id} className="text-lg font-bold text-ink">
-                        {artType}: <span className="font-bold text-sky-dark">{name}</span>
+                        {artType}:{" "}
+                        {upgraded ? (
+                            <UpgradeHighlight className="font-bold">{name}</UpgradeHighlight>
+                        ) : (
+                            <span className="font-bold text-sky-dark">{name}</span>
+                        )}
                     </h4>
                     <FiChevronDown
                         aria-hidden="true"
@@ -85,6 +95,11 @@ export default function ExpandableClassArtCard({
                     </motion.div>
                 )}
             </AnimatePresence>
+            {footerAction && (
+                <div className="mt-4 flex flex-wrap items-center justify-end gap-2 border-t border-sky-dark/20 pt-4">
+                    {footerAction}
+                </div>
+            )}
         </ContentCard>
     );
 }

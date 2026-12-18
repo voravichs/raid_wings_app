@@ -4,9 +4,7 @@ import { itemData } from "./itemData";
 
 # Items
 
-Roll a d100 and use the range shown to determine one of the 20 item results.
-
-<UpgradeLootTable entries={itemData} dieSides={20} upgradeLabel="Item" showNameColumn d100Conversion />
+<UpgradeLootTable entries={itemData} dieSides={20} upgradeLabel="Item" showNameColumn showCostColumn showUsesColumn />
 
 <RulebookPageNavigation
     nextLabel="Dycen"

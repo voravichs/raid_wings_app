@@ -170,6 +170,10 @@ export default function CharacterCreator() {
             dycen: [createNormalD6()],
             currentHp: classStats.hp,
             currentMv: classStats.mv,
+            upgrades: [],
+            items: [],
+            passives: [],
+            crystals: 0,
         });
     }
 
@@ -226,11 +230,16 @@ export default function CharacterCreator() {
             {characterToConfirm && (
                 <dialog
                     ref={confirmationDialogRef}
+                    onClick={(event) => {
+                        if (event.target === event.currentTarget) {
+                            handleBackToEditing();
+                        }
+                    }}
                     onCancel={(event) => {
                         event.preventDefault();
                         handleBackToEditing();
                     }}
-                    className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-xl border border-sky-dark/25 bg-paper p-0 text-ink shadow-2xl backdrop:bg-ink/60 backdrop:backdrop-blur-sm"
+                    className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-xl border border-sky-dark/25 bg-paper p-0 text-ink shadow-2xl backdrop:bg-ink/35 backdrop:backdrop-blur-sm"
                 >
                     <section
                         aria-labelledby="character-confirmation-title"
@@ -302,14 +311,14 @@ export default function CharacterCreator() {
                             <button
                                 type="button"
                                 onClick={handleConfirmSave}
-                                className="inline-flex items-center gap-2 rounded-lg bg-sky-dark px-6 py-3 font-bold text-white shadow-sm transition-colors hover:bg-sky focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-dark"
+                                className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-sky-dark px-6 py-3 font-bold text-white shadow-sm transition-colors hover:bg-sky focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-dark"
                             >
                                 Confirm and Save
                             </button>
                             <button
                                 type="button"
                                 onClick={handleBackToEditing}
-                                className="inline-flex items-center gap-2 rounded-lg border border-sky-dark/40 px-6 py-3 font-bold text-sky-dark transition-colors hover:bg-sky-dark/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-dark"
+                                className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-sky-dark/40 px-6 py-3 font-bold text-sky-dark transition-colors hover:bg-sky-dark/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-dark"
                             >
                                 Back to Editing
                             </button>
@@ -340,7 +349,7 @@ export default function CharacterCreator() {
                     onChange={handleRoleplayTraitChange}
                 />
                 <JobClassSelection key={`job-class-${selectionKey}`} value={jobClass} onChange={setJobClass} />
-                <CharacterNameField />
+                <CharacterNameField key={`name-${selectionKey}`} />
 
                 {saveError && (
                     <p
@@ -354,14 +363,14 @@ export default function CharacterCreator() {
                 <div className="flex flex-wrap gap-3">
                     <button
                         type="submit"
-                        className="inline-flex items-center gap-2 rounded-lg bg-sky-dark px-6 py-3 font-bold text-white shadow-sm transition-colors hover:bg-sky focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-dark"
+                        className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-sky-dark px-6 py-3 font-bold text-white shadow-sm transition-colors hover:bg-sky focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-dark"
                     >
                         Create character
                     </button>
                     <button
                         type="button"
                         onClick={handleReset}
-                        className="inline-flex items-center gap-2 rounded-lg border border-sky-dark/40 px-6 py-3 font-bold text-sky-dark transition-colors hover:bg-sky-dark/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-dark"
+                        className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-sky-dark/40 px-6 py-3 font-bold text-sky-dark transition-colors hover:bg-sky-dark/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-dark"
                     >
                         <FiRotateCcw aria-hidden="true" />
                         Reset

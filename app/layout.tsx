@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Atkinson_Hyperlegible, Bitter } from "next/font/google";
 import "./globals.css";
-import ThemeModeButton from "@/components/ui/ThemeModeButton";
 import { ThemeProvider } from "next-themes";
 
 const atkinson = Atkinson_Hyperlegible({
@@ -39,7 +38,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           storageKey="raid-wings-theme"
         >
           {children}
-          <ThemeModeButton />
         </ThemeProvider>
       </body>
     </html>

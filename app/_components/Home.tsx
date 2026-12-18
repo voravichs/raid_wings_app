@@ -14,7 +14,7 @@ export default function HomePage() {
             </div>
             <div className="flex flex-1 flex-col items-center gap-12 px-6 pb-8 pt-12 text-center">
                 <div
-                    className="mt-auto grid w-full max-w-7xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8"
+                    className="mt-auto grid w-full max-w-7xl grid-cols-1 gap-4 sm:grid-cols-4 lg:gap-8"
                 >
                     {navItems.map(({ label, href, icon: Icon }) => (
                         <div

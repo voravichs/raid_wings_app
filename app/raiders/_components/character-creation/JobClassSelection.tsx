@@ -85,7 +85,7 @@ export default function JobClassSelection({ value, onChange }: JobClassSelection
                                                 <button
                                                     type="button"
                                                     onClick={() => setShowDetails(false)}
-                                                    className="mt-3 inline-flex items-center gap-2 rounded-lg border border-sky-dark/40 px-3 py-2 text-sm font-semibold text-sky-dark transition-colors hover:bg-sky-dark/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-dark"
+                                                    className="mt-3 inline-flex cursor-pointer items-center gap-2 rounded-lg border border-sky-dark/40 px-3 py-2 text-sm font-semibold text-sky-dark transition-colors hover:bg-sky-dark/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-dark"
                                                 >
                                                     <FiArrowLeft aria-hidden="true" />
                                                     All Job Classes

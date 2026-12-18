@@ -183,7 +183,7 @@ export default function WingkinSelection({
                                             <button
                                                 type="button"
                                                 onClick={returnToWingkinChoices}
-                                                className="inline-flex items-center gap-2 rounded-lg border border-sky-dark/40 px-3 py-2 text-sm font-semibold text-sky-dark transition-colors hover:bg-sky-dark/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-dark"
+                                                className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-sky-dark/40 px-3 py-2 text-sm font-semibold text-sky-dark transition-colors hover:bg-sky-dark/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-dark"
                                             >
                                                 <FiArrowLeft aria-hidden="true" />
                                                 Wingkin
@@ -203,7 +203,7 @@ export default function WingkinSelection({
                                                     onClick={() =>
                                                         onPortraitVariationChange(variation.id)
                                                     }
-                                                    className={`flex w-full flex-col items-center rounded-lg border text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-dark ${
+                                                    className={`flex w-full cursor-pointer flex-col items-center rounded-lg border text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-dark ${
                                                         portraitVariation === variation.id
                                                             ? "border-sky-dark bg-sky-dark/10 ring-2 ring-sky-dark"
                                                             : "border-sky-dark/25 hover:border-sky-dark/60"
@@ -232,7 +232,7 @@ export default function WingkinSelection({
                                                 type="button"
                                                 disabled={!portraitVariation}
                                                 onClick={() => setStep("color")}
-                                                className="inline-flex items-center gap-2 rounded-lg bg-sky-dark px-4 py-2 font-semibold text-white transition-colors hover:bg-sky disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-dark"
+                                                className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-sky-dark px-4 py-2 font-semibold text-white transition-colors hover:bg-sky disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-dark"
                                             >
                                                 Next
                                                 <FiArrowRight aria-hidden="true" />
@@ -255,7 +255,7 @@ export default function WingkinSelection({
                                             <button
                                                 type="button"
                                                 onClick={() => setStep("variation")}
-                                                className="inline-flex items-center gap-2 rounded-lg border border-sky-dark/40 px-3 py-2 text-sm font-semibold text-sky-dark transition-colors hover:bg-sky-dark/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-dark"
+                                                className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-sky-dark/40 px-3 py-2 text-sm font-semibold text-sky-dark transition-colors hover:bg-sky-dark/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-dark"
                                             >
                                                 <FiArrowLeft aria-hidden="true" />
                                                 Variations
@@ -276,7 +276,7 @@ export default function WingkinSelection({
                                                         onClick={() =>
                                                             onPortraitColorChange(color)
                                                         }
-                                                        className={`flex w-full flex-col items-center rounded-lg border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-dark ${
+                                                        className={`flex w-full cursor-pointer flex-col items-center rounded-lg border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-dark ${
                                                             portraitColor === color
                                                                 ? "border-sky-dark bg-sky-dark/10 ring-2 ring-sky-dark"
                                                                 : "border-sky-dark/25 hover:border-sky-dark/60"

@@ -3,13 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { FiArrowLeft, FiDownload, FiRotateCcw } from "react-icons/fi";
+import { FiArrowLeft, FiDownload, FiRotateCcw, FiTrash2 } from "react-icons/fi";
 import { GiCrossedSwords, GiPeaceDove } from "react-icons/gi";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import ClassArtCard from "@/components/ui/ClassArtCard";
+import ClassArtUpgradeToggle from "@/components/ui/ClassArtUpgradeToggle";
 import Tooltip from "@/components/ui/Tooltip";
 import {
     getWingkinPortraitPath,
+    getWingkinTokenPath,
     hasWideWingkinPortrait,
     loadCharacters,
     MOTIVATION_OPTIONS,
@@ -18,8 +20,11 @@ import {
 } from "@/util/characters";
 import CombatTrackers from "./CombatTrackers";
 import CombatActions from "./CombatActions";
+import CharacterSheetExtras from "./CharacterSheetExtras";
 import JobClassStats from "@/util/job-classes/JobClassStats";
 import { JOB_CLASS_DATA } from "@/util/job-classes/registry";
+import { resolveClassUpgrade } from "@/util/job-classes/upgrades";
+import { createCharacterPdf } from "@/util/characterPdf";
 
 type CharacterSheetProps = {
     characterId: string;
@@ -59,6 +64,7 @@ export default function CharacterSheet({ characterId }: CharacterSheetProps) {
         remaining: BASE_ACTION_COUNT,
     });
     const [trackerError, setTrackerError] = useState<string | null>(null);
+    const [generatingPdf, setGeneratingPdf] = useState(false);
 
     useEffect(() => {
         try {
@@ -127,12 +133,16 @@ export default function CharacterSheet({ characterId }: CharacterSheetProps) {
         (option) => option.name === character.motivation,
     );
     const stats = classData.stats;
+    const selectedUpgrades = (classData.classUpgrades ?? []).filter(({ roll }) =>
+        character.upgrades.includes(roll),
+    );
     const baseMvCount = Number(stats.mv);
     const initialMovementCount =
         Number.isSafeInteger(baseMvCount) && baseMvCount >= 0 ? baseMvCount : 0;
     const layoutTransition = reduceMotion
         ? { duration: 0 }
         : { type: "spring" as const, stiffness: 350, damping: 32 };
+    const currentCharacter = character;
 
     function resetRound(round: RoundType, share: number) {
         const movement = initialMovementCount * round.mvMultiplier + round.mvBonus;
@@ -142,28 +152,73 @@ export default function CharacterSheet({ characterId }: CharacterSheetProps) {
         setTrackerError(null);
     }
 
+    function removeUpgrade(roll: number) {
+        handleCombatCharacterChange({
+            ...currentCharacter,
+            upgrades: currentCharacter.upgrades.filter(
+                (selectedRoll) => selectedRoll !== roll,
+            ),
+        });
+    }
+
+    async function downloadPdf() {
+        setGeneratingPdf(true);
+        setTrackerError(null);
+        try {
+            const blob = await createCharacterPdf(
+                currentCharacter,
+                classData,
+                getWingkinPortraitPath(
+                    currentCharacter.wingkin,
+                    currentCharacter.portraitVariation,
+                    currentCharacter.portraitColor,
+                ),
+            );
+            const url = URL.createObjectURL(blob);
+            const anchor = document.createElement("a");
+            anchor.href = url;
+            anchor.download =
+                `${currentCharacter.name.toLowerCase().replace(/\s+/g, "-")}-character-sheet.pdf`;
+            document.body.append(anchor);
+            anchor.click();
+            anchor.remove();
+            window.setTimeout(() => URL.revokeObjectURL(url), 0);
+        } catch (error) {
+            setTrackerError(
+                error instanceof Error
+                    ? error.message
+                    : "Could not generate the character PDF.",
+            );
+        } finally {
+            setGeneratingPdf(false);
+        }
+    }
+
     return (
         <div className="mx-auto w-full max-w-6xl px-5 py-10 sm:px-8">
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
                 {backToRoster}
                 <div className="flex flex-wrap gap-2">
-                    <button
-                        type="button"
-                        disabled
-                        title="Coming soon"
-                        className="inline-flex cursor-not-allowed items-center gap-2 rounded-md border border-sky-dark/30 px-3 py-2 text-sm font-semibold text-sky-dark opacity-60"
+                    <a
+                        href={getWingkinTokenPath(
+                            character.wingkin,
+                            character.portraitVariation,
+                            character.portraitColor,
+                        )}
+                        download={`${character.name.toLowerCase().replace(/\s+/g, "-")}-token.png`}
+                        className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-sky-dark/30 px-3 py-2 text-sm font-semibold text-sky-dark transition-colors hover:bg-sky-dark/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-dark"
                     >
                         <FiDownload aria-hidden="true" />
-                        Download Token<span className="sr-only"> (coming soon)</span>
-                    </button>
+                        Download Token
+                    </a>
                     <button
                         type="button"
-                        disabled
-                        title="Coming soon"
-                        className="inline-flex cursor-not-allowed items-center gap-2 rounded-md border border-sky-dark/30 px-3 py-2 text-sm font-semibold text-sky-dark opacity-60"
+                        onClick={downloadPdf}
+                        disabled={generatingPdf}
+                        className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-sky-dark/30 px-3 py-2 text-sm font-semibold text-sky-dark transition-colors hover:bg-sky-dark/10 disabled:cursor-wait disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-dark"
                     >
                         <FiDownload aria-hidden="true" />
-                        Download PDF<span className="sr-only"> (coming soon)</span>
+                        {generatingPdf ? "Generating PDF..." : "Download PDF"}
                     </button>
                 </div>
             </div>
@@ -364,9 +419,47 @@ export default function CharacterSheet({ characterId }: CharacterSheetProps) {
                     )}
                 </motion.div>
                 <AnimatePresence initial={false}>
-                    {activeCombat && <CombatActions classData={classData} />}
+                    {activeCombat && (
+                        <CombatActions
+                            classData={classData}
+                            upgradeRolls={character.upgrades}
+                        />
+                    )}
                 </AnimatePresence>
             </motion.header>
+
+            <section
+                aria-labelledby="crystals-title"
+                className="mb-8 rounded-xl border border-sky-dark/25 bg-sky-dark/5 p-5"
+            >
+                <div className="flex items-center justify-between gap-4">
+                    <h2 id="crystals-title" className="font-serif text-2xl font-bold text-ink">
+                        Crystals
+                    </h2>
+                    <label className="flex items-center gap-2 text-sm font-semibold text-ink">
+                        Balance
+                        <input
+                            id="crystals-balance"
+                            type="number"
+                            min="0"
+                            step="1"
+                            value={character.crystals}
+                            onChange={(event) => {
+                                const value = Number(event.currentTarget.value);
+                                if (!Number.isSafeInteger(value) || value < 0) return;
+                                handleCombatCharacterChange({ ...character, crystals: value });
+                            }}
+                            className="w-28 rounded-md border border-sky-dark/30 bg-paper px-3 py-2 text-right text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-dark"
+                        />
+                    </label>
+                </div>
+            </section>
+
+            <CharacterSheetExtras
+                character={character}
+                classData={classData}
+                onCharacterChange={handleCombatCharacterChange}
+            />
 
             <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
                 <div className="space-y-8">
@@ -456,14 +549,77 @@ export default function CharacterSheet({ characterId }: CharacterSheetProps) {
                         Class arts
                     </h2>
                     <div className="grid grid-cols-1 items-start gap-4">
-                        {classData.classArts.map(({ content, ...art }) => (
-                            <ClassArtCard key={art.id} {...art} expandable>
-                                {content}
-                            </ClassArtCard>
-                        ))}
+                        {classData.classArts.map((baseArt) => {
+                            const upgrade = selectedUpgrades.find(
+                                (entry) =>
+                                    !("art" in entry) &&
+                                    entry.baseArtType === baseArt.artType,
+                            );
+                            if (upgrade) {
+                                return (
+                                    <ClassArtUpgradeToggle
+                                        key={baseArt.id}
+                                        baseArt={baseArt}
+                                        upgradedArt={resolveClassUpgrade(
+                                            classData.classArts,
+                                            upgrade,
+                                        )}
+                                        initialShowUpgrade
+                                        expandable
+                                        footerAction={
+                                            <button
+                                                type="button"
+                                                onClick={() => removeUpgrade(upgrade.roll)}
+                                                className="inline-flex cursor-pointer items-center gap-2 rounded-md px-3 py-1 text-sm font-semibold text-red-700 hover:bg-red-500/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+                                            >
+                                                <FiTrash2 aria-hidden="true" />
+                                                Remove upgrade
+                                            </button>
+                                        }
+                                    />
+                                );
+                            }
+                            const { content, ...art } = baseArt;
+
+                            return (
+                                <ClassArtCard key={art.id} {...art} expandable>
+                                    {content}
+                                </ClassArtCard>
+                            );
+                        })}
+                        {selectedUpgrades
+                            .filter((upgrade) => "art" in upgrade)
+                            .map((upgrade) => {
+                                const resolvedArt = resolveClassUpgrade(
+                                    classData.classArts,
+                                    upgrade,
+                                );
+                                const { content, ...art } = resolvedArt;
+                                return (
+                                    <ClassArtCard
+                                        key={`upgrade-${upgrade.roll}`}
+                                        {...art}
+                                        upgraded
+                                        expandable
+                                        footerAction={
+                                            <button
+                                                type="button"
+                                                onClick={() => removeUpgrade(upgrade.roll)}
+                                                className="inline-flex cursor-pointer items-center gap-2 rounded-md px-3 py-1 text-sm font-semibold text-red-700 hover:bg-red-500/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+                                            >
+                                                <FiTrash2 aria-hidden="true" />
+                                                Remove upgrade
+                                            </button>
+                                        }
+                                    >
+                                        {content}
+                                    </ClassArtCard>
+                                );
+                            })}
                     </div>
                 </section>
             </div>
+
         </div>
     );
 }

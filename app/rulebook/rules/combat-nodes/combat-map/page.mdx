@@ -6,11 +6,11 @@
 
 <h2 id="space">Space</h2>
 
-Each square on the map should represent 5 feet of space. To better represent this space, this rulebook will use the movement units, <MV/>, or MV, to represent space. Each entity will take up 1 <MV/>, on the map, even if they are described to be larger than a 5x5 ft space. Additionally, the combat map can be used to represent height levels for flying. Each height level represents 10 feet of space, or 2 <MV/> vertically above, representative of the <MV/> required to ascend 1 height level.
+Each square on the map represents 5 feet. This rulebook uses the movement unit <MV/>, or MV, to represent that space. Each entity occupies 1 <MV/> on the map, even if described as larger than a 5-by-5-foot space. The combat map also represents height levels for flying. Each height level represents 10 feet, or 2 <MV/> vertically, matching the cost to ascend one height level.
 
 <h2 id="range">Range</h2>
 
-All actions have a range in which they can be used. These ranges are often relative to the arena space:
+All actions have a range in which they can be used. These ranges are often relative to the arena's size:
 
 <h3 id="melee-range">Melee X</h3>
 
@@ -39,15 +39,23 @@ A hollow circular range of size Y <MV/> excluding a circular range of size X <MV
 
 <h3 id="cone-aoe">Cone X/Y</h3>
 
-A conal range emitting from an entity at an angle of X, up to a distance of Y <MV/>, originating from the front 
+A cone extending from an entity at an angle of X degrees, up to a distance of Y <MV/>, originating from its front.
 
 <h3 id="line-aoe">Line X</h3>
 
-A rectangular range emitting from an point at an with a width of X <MV/>, up to a distance of Y <MV/>.
+A rectangular range extending from a point, with a width of X <MV/> and a length of Y <MV/>.
 
 <h3 id="height-aoe">High X</h3>
 
-A modifier to AoE range that targets X height levels above height level 0.
+A modifier to AoE range that targets X height levels above a current height level. For instance, High 2 on height level 1 would target height levels 2 and 3.
+
+<h2 id="friendly-fire">Note: Friendly Fire</h2>
+
+There is **no friendly fire** in Raid Wings. Area-of-effect attacks may affect only opposing sides: from your party to a boss, or from a boss to your party.
+
+This lets allies use their abilities freely and lets a boss telegraph mechanics that target its own space without harming itself.
+
+Exceptions are specified clearly when the Scan action is used to inspect a boss mechanic's tags.
 
 <RulebookPageNavigation
     nextLabel="Player Actions"

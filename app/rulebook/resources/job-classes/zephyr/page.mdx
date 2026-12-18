@@ -16,9 +16,9 @@ import { ZEPHYR_CLASS } from "@/util/job-classes/zephyr";
 
 <JobClassStats {...ZEPHYR_CLASS.stats} display="roleplay-trait" />
 
-## Class Arts
+<h2 id="class-arts">Class Arts</h2>
 
-<JobClassArts arts={ZEPHYR_CLASS.classArts} />
+<JobClassArts arts={ZEPHYR_CLASS.classArts} upgrades={ZEPHYR_CLASS.classUpgrades} />
 
 <RulebookPageNavigation
     nextLabel={ZEPHYR_CLASS.nextLabel}

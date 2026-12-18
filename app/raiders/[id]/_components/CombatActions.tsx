@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { motion, useIsPresent, useReducedMotion } from "motion/react";
+import { resolveClassUpgrade } from "@/util/job-classes/upgrades";
 import type { JobClassData } from "@/util/job-classes/types";
 
 const actions = [
@@ -35,10 +36,32 @@ const actions = [
     },
 ] as const;
 
-export default function CombatActions({ classData }: { classData: JobClassData }) {
+export default function CombatActions({
+    classData,
+    upgradeRolls,
+}: {
+    classData: JobClassData;
+    upgradeRolls: readonly number[];
+}) {
     const isPresent = useIsPresent();
     const reduceMotion = useReducedMotion();
     const transition = { duration: reduceMotion ? 0 : 0.35, ease: "easeInOut" as const };
+    const selectedUpgrades = (classData.classUpgrades ?? []).filter(({ roll }) =>
+        upgradeRolls.includes(roll),
+    );
+    const combatArts = classData.classArts
+        .map((baseArt) => {
+            const upgrade = selectedUpgrades.find(
+                (entry) =>
+                    !("art" in entry) && entry.baseArtType === baseArt.artType,
+            );
+            return upgrade ? resolveClassUpgrade(classData.classArts, upgrade) : baseArt;
+        })
+        .concat(
+            selectedUpgrades
+                .filter((upgrade) => "art" in upgrade)
+                .map((upgrade) => resolveClassUpgrade(classData.classArts, upgrade)),
+        );
 
     return (
         <motion.div
@@ -84,7 +107,7 @@ export default function CombatActions({ classData }: { classData: JobClassData }
                     {classData.name} class arts
                 </h3>
                 <div className="grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                    {classData.classArts.map((art) => (
+                    {combatArts.map((art) => (
                         <details key={`${art.artType}-${art.name}`} className="rounded-lg border border-amber-500/30 bg-paper p-3">
                             <summary className="cursor-pointer font-bold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500">
                                 {art.artType}: {art.name}

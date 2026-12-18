@@ -37,7 +37,7 @@ export const MOTIVATION_OPTIONS = [
     {
         name: "Looter",
         flavorText: "You're an absolute loot goblin. Everyone's here to maybe have fun, beat up some bosses, but you're here to revel in all the loot you'll find. Just don't fret when it all gets taken from you at the end of a dungeon run!",
-        effect: "Roll two Dycen and earn 10 Crystals per point rolled after each combat node.",
+        effect: "Roll three Dycen and earn 10 Crystals per point rolled after each combat node.",
     },
     {
         name: "Newbie",
@@ -51,7 +51,7 @@ export const MOTIVATION_OPTIONS = [
     },
     {
         name: "Roleplayer",
-        flavorText: "It's about the fight, it's what the fight means to you. Everyone else may have selfish goals when they raid, but you are here to serve the will of the Dream to its fullest. You are resourceful, for you know how best to stick to your own morals and creed.",
+        flavorText: "It's not about the fighting, it's what the fighting means to you. Everyone else may have selfish goals when they raid, but you are here to serve the will of the Dream to its fullest. You are resourceful, for you know how best to stick to your own morals and creed.",
         effect: "Gain an additional roleplay trait phrase.",
     },
 ] as const;
@@ -171,6 +171,19 @@ export type SavedCharacter = {
     dycen: Dycen[];
     currentHp?: number;
     currentMv?: number;
+    upgrades: number[];
+    items: CharacterSheetEntry[];
+    passives: CharacterSheetEntry[];
+    crystals: number;
+};
+
+export type CharacterSheetEntry = {
+    id: string;
+    name: string;
+    description: string;
+    cost?: string;
+    uses?: string;
+    enhanced?: boolean;
 };
 
 const STORAGE_KEY = "raid-wings-characters";
@@ -200,6 +213,24 @@ export function getWingkinPortraitPath(
     }
 
     return `/sprites/${selectedVariation.id}/${selectedVariation.id}_${String(color).padStart(2, "0")}.png`;
+}
+
+export function getWingkinTokenPath(
+    wingkin: Wingkin,
+    variation: WingkinVariation,
+    color: number,
+) {
+    const selectedVariation = getWingkinVariations(wingkin).find(
+        (option) => option.id === variation,
+    );
+    if (!selectedVariation) {
+        throw new Error(`The ${variation} token is not available for ${wingkin}.`);
+    }
+    if (!Number.isInteger(color) || color < 1 || color > PORTRAIT_COLOR_COUNT) {
+        throw new Error(`Token color must be a number from 1 to ${PORTRAIT_COLOR_COUNT}.`);
+    }
+
+    return `/sprites/${selectedVariation.id}/${selectedVariation.id}_token_${String(color).padStart(2, "0")}.png`;
 }
 
 function isWingkinVariation(wingkin: Wingkin, value: unknown): value is WingkinVariation {
@@ -251,10 +282,40 @@ function isRoleplayTraits(value: unknown): value is RoleplayTraits | LegacyRolep
     );
 }
 
-type LegacySavedCharacter = Omit<SavedCharacter, "dycen" | "roleplayTraits"> & {
+type LegacySavedCharacter = Omit<
+    SavedCharacter,
+    "dycen" | "roleplayTraits" | "upgrades" | "items" | "passives" | "crystals"
+> & {
     dycen?: Dycen[];
     roleplayTraits: RoleplayTraits | LegacyRoleplayTraits;
+    upgrades?: number[] | CharacterSheetEntry[];
+    items?: CharacterSheetEntry[];
+    passives?: CharacterSheetEntry[];
+    crystals?: number;
 };
+
+function isCharacterSheetEntryCollection(value: unknown): value is CharacterSheetEntry[] {
+    return (
+        Array.isArray(value) &&
+        value.every(
+            (entry) =>
+                typeof entry === "object" &&
+                entry !== null &&
+                hasStringFields(entry, ["id", "name", "description"]) &&
+                (entry.cost === undefined || typeof entry.cost === "string") &&
+                (entry.uses === undefined || typeof entry.uses === "string") &&
+                (entry.enhanced === undefined || typeof entry.enhanced === "boolean"),
+        )
+    );
+}
+
+function isUpgradeRollCollection(value: unknown): value is number[] {
+    return (
+        Array.isArray(value) &&
+        new Set(value).size === value.length &&
+        value.every((roll) => Number.isInteger(roll) && roll >= 1 && roll <= 6)
+    );
+}
 
 function isSavedCharacter(value: unknown): value is SavedCharacter | LegacySavedCharacter {
     if (typeof value !== "object" || value === null) {
@@ -272,6 +333,16 @@ function isSavedCharacter(value: unknown): value is SavedCharacter | LegacySaved
         (character.currentMv === undefined ||
             (typeof character.currentMv === "number" &&
                 Number.isFinite(character.currentMv))) &&
+        (character.crystals === undefined ||
+            (typeof character.crystals === "number" &&
+                Number.isSafeInteger(character.crystals) &&
+                character.crystals >= 0)) &&
+        (character.upgrades === undefined ||
+            isUpgradeRollCollection(character.upgrades) ||
+            isCharacterSheetEntryCollection(character.upgrades)) &&
+        (character.items === undefined || isCharacterSheetEntryCollection(character.items)) &&
+        (character.passives === undefined ||
+            isCharacterSheetEntryCollection(character.passives)) &&
         (character.dycen === undefined || isDycenCollection(character.dycen)) &&
         isOneOf(character.wingkin, WINGKIN_OPTIONS) &&
         isOneOf(character.motivation, MOTIVATION_OPTIONS) &&
@@ -336,6 +407,10 @@ export function loadCharacters(): SavedCharacter[] {
         ...character,
         roleplayTraits: normalizeRoleplayTraits(character.roleplayTraits),
         dycen: character.dycen ?? [createNormalD6()],
+        upgrades: isUpgradeRollCollection(character.upgrades) ? character.upgrades : [],
+        items: character.items ?? [],
+        passives: character.passives ?? [],
+        crystals: character.crystals ?? 0,
         portraitVariation:
             character.portraitVariation ?? getWingkinVariations(character.wingkin)[0].id,
         portraitColor: character.portraitColor ?? 1,
