@@ -70,8 +70,9 @@ export default function PolyhedralRoller({ shape, faces, onRoll, ariaLabel, larg
     }, [shape]);
 
     function roll() {
-        const die = dieRef.current;
-        if (!die) return;
+        const activeDie = dieRef.current;
+        if (!activeDie) return;
+        const die = activeDie;
         if (animationRef.current !== null) cancelAnimationFrame(animationRef.current);
         const index = Math.floor(Math.random() * shape);
         const start = die.group.quaternion.clone();
@@ -80,6 +81,7 @@ export default function PolyhedralRoller({ shape, faces, onRoll, ariaLabel, larg
 
         function finish() {
             animationRef.current = null;
+            if (dieRef.current !== die) return;
             die.group.quaternion.copy(target);
             die.render();
             onRollRef.current?.(facesRef.current === undefined ? index + 1 : facesRef.current[index]);
@@ -91,6 +93,7 @@ export default function PolyhedralRoller({ shape, faces, onRoll, ariaLabel, larg
         }
 
         function animate(now: number) {
+            if (dieRef.current !== die) return;
             const progress = Math.min((now - startTime) / 1200, 1);
             if (progress === 1) {
                 finish();
@@ -115,7 +118,7 @@ export default function PolyhedralRoller({ shape, faces, onRoll, ariaLabel, larg
                 onClick={roll}
                 disabled={status !== "ready"}
                 className={`cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-dark disabled:cursor-not-allowed ${
-                    large ? "size-24 sm:size-28" : "size-[4.5rem] sm:size-20"
+                    large ? "size-24 sm:size-28" : "size-18 sm:size-20"
                 }`}
             >
                 <canvas ref={canvasRef} aria-hidden="true" className="size-full" />
